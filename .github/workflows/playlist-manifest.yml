@@ -1,0 +1,56 @@
+name: Playlist manifest
+
+# Setiap upload/hapus file audio di folder era, manifest playlist
+# dibuat ulang otomatis supaya Radio Lintas Masa mendeteksi lagu baru
+# tanpa menunggu listing CDN / kuota GitHub API pendengar.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audio/**"
+      - "!audio/playlist.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: playlist-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat audio/playlist.json
+        run: |
+          python3 - << 'PY'
+          import json, pathlib
+          eras = {}
+          for year in ["1938", "1968", "1987", "2026"]:
+              folder = pathlib.Path("audio") / year
+              files = []
+              if folder.is_dir():
+                  files = sorted(
+                      (p.name for p in folder.iterdir()
+                       if p.is_file() and p.suffix.lower() in {".ogg", ".m4a", ".mp3", ".wav"}),
+                      key=str.lower,
+                  )
+              eras[year] = files
+          pathlib.Path("audio/playlist.json").write_text(
+              json.dumps({"eras": eras}, indent=2) + "\n"
+          )
+          print(eras)
+          PY
+      - name: Commit bila berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/playlist.json
+          if git diff --cached --quiet; then
+            echo "Manifest tidak berubah."
+          else
+            git commit -m "Update playlist manifest [skip ci]"
+            git push
+          fi

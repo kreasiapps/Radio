@@ -80,6 +80,7 @@ assets/era-1938.svg radio tabung 1938
 assets/era-1968.svg radio transistor 1968
 assets/era-1987.svg boombox kaset 1987
 assets/era-2026.svg radio pintar 2026
+audio/              salinan permanen lagu playlist bawaan (lihat audio/README.md)
 ```
 
 Bagian dari [Kreasi Apps](https://kreasiapps.github.io/) — dibuat oleh

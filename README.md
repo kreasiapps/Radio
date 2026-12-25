@@ -15,10 +15,10 @@ dengung, sampai lebar stereonya diproses langsung di browser (Web Audio).
 | **1987** | Frekuensi Kaset — boombox di meja kaca | EQ V-shape, desis pita kaset, wow/flutter halus |
 | **2026** | Sinyal Digital — radio pintar kaca di meja kayu muda | Flat hi-res, stereo lebar, tanpa noise |
 
-Tiap era punya playlist-nya sendiri; era 1938 dan 1968 sudah berisi
-playlist bawaan masing-masing empat lagu Treblo yang ditanam sekali ke
-browser baru (tidak menimpa playlist tersimpan pengelola, dan tidak
-muncul lagi sesudah dihapus). Play bar-nya sengaja ramping: hanya
+Tiap era punya playlist-nya sendiri; era 1938, 1968, dan 1987 sudah
+berisi playlist bawaan masing-masing empat lagu Treblo yang ditanam
+sekali ke browser baru (tidak menimpa playlist tersimpan pengelola, dan
+tidak muncul lagi sesudah dihapus). Play bar-nya sengaja ramping: hanya
 **Prev / Play / Pause / Next**, toggle **EQ** dan **Noise**, dan slider
 **volume** — tanpa judul lagu, seperti radio sungguhan. Pintasan keyboard:
 `Spasi` putar/jeda, `←`/`→` lagu sebelum/berikutnya, `1`–`4` ganti era.

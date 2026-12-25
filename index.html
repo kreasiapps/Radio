@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Lintas Masa — Siaran dari Empat Era</title>
+<meta name="description" content="Pilih era radio: tabung 1938, transistor 1968, kaset 1987, atau digital 2026. Radio, meja, EQ, dan efek suaranya berubah mengikuti masa. Musik dari URL Suno &amp; Treblo.">
+<style>
+:root{
+  --ink:#f5ead9; --muted:#c9bda6; --panel:rgba(22,16,12,.78); --line:rgba(255,235,200,.16);
+  --accent:#ffb454; --accent2:#ff7847; --radius:20px; --glow:rgba(255,170,80,.35);
+  --grain:.5; --vig:.55;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background:#17100b;min-height:100vh;overflow-x:hidden;transition:background .9s}
+body[data-era="tabung"]{--accent:#ffb454;--accent2:#ff8a3d;--glow:rgba(255,170,80,.4);--grain:.55;--vig:.6;background:#17100b}
+body[data-era="transistor"]{--accent:#ffd166;--accent2:#2ec4b6;--glow:rgba(255,209,102,.35);--grain:.3;--vig:.35;background:#2e3a30}
+body[data-era="kaset"]{--accent:#ff5da2;--accent2:#37e0ff;--glow:rgba(255,93,162,.45);--grain:.22;--vig:.5;background:#100c1c}
+body[data-era="digital"]{--accent:#ff7a1a;--accent2:#ffb454;--glow:rgba(255,150,60,.35);--grain:0;--vig:.12;
+  --ink:#2b2620;--muted:#6b6257;--panel:rgba(255,255,255,.82);--line:rgba(60,45,30,.16);background:#c9d2d6}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;padding:6px 2px 14px}
+h1{font-size:clamp(26px,4.5vw,42px);margin:0;letter-spacing:.5px}
+h1 .thin{font-weight:300;opacity:.75}
+.tagline{color:var(--muted);margin:4px 0 0;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);
+  padding:6px 12px;border-radius:999px;font-size:12.5px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#777;flex:none}
+.dot.on{background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* timeline: segmented simple */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
+.era-btn{background:transparent;border:none;color:var(--muted);border-radius:999px;
+  padding:9px 6px 8px;text-align:center;line-height:1.25;transition:background .25s,color .25s}
+.era-btn:hover{color:var(--ink)}
+.era-btn .yr{display:block;font-size:clamp(16px,2.6vw,20px);font-weight:800;letter-spacing:.5px}
+.era-btn .nm{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;box-shadow:0 4px 16px var(--glow)}
+body[data-era="digital"] .era-btn.active{color:#fff}
+@media(max-width:560px){.era-btn .nm{display:none}.era-btn{padding:10px 4px}}
+
+/* scene: hanya radio + meja (foto realistis) */
+.scene{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/9.4;max-height:76vh;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.5);background:#000}
+@media(max-width:640px){.scene{aspect-ratio:4/3.4}}
+.scene img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;
+  opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.scene img.photo.show{opacity:1;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}
+.scene .grade{position:absolute;inset:0;pointer-events:none;transition:background .9s;mix-blend-mode:overlay}
+body[data-era="tabung"] .grade{background:radial-gradient(90% 90% at 50% 42%,rgba(255,176,92,.20),rgba(40,18,4,.55))}
+body[data-era="transistor"] .grade{background:linear-gradient(180deg,rgba(255,240,200,.10),rgba(30,60,50,.22))}
+body[data-era="kaset"] .grade{background:linear-gradient(100deg,rgba(255,60,160,.16),transparent 45%,rgba(40,200,255,.16))}
+body[data-era="digital"] .grade{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent)}
+.scene .vig{position:absolute;inset:0;pointer-events:none;transition:opacity .9s;opacity:var(--vig);
+  background:radial-gradient(105% 105% at 50% 46%,transparent 55%,rgba(0,0,0,.75))}
+.scene .grain{position:absolute;inset:-60px;pointer-events:none;opacity:var(--grain);transition:opacity .9s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  animation:grainmove .45s steps(4) infinite;mix-blend-mode:overlay}
+@keyframes grainmove{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-18px)}75%{transform:translate(-12px,-8px)}100%{transform:translate(0,0)}}
+.scene .flicker{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(255,190,110,.16),transparent 70%);
+  pointer-events:none;opacity:0}
+body[data-era="tabung"].playing .flicker{animation:flick 3.4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.25}42%{opacity:.75}58%{opacity:.4}74%{opacity:.9}}
+.tuning-flash{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px)}
+.tuning-flash.go{animation:flash .7s steps(9)}
+@keyframes flash{0%{opacity:0}25%{opacity:.95}60%{opacity:.4}100%{opacity:0}}
+.caption{position:absolute;left:16px;top:16px;max-width:min(440px,84vw);color:#fff;
+  background:linear-gradient(135deg,rgba(10,6,4,.62),rgba(10,6,4,.34));border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:12px 16px;backdrop-filter:blur(9px)}
+.caption .freq{font-size:11.5px;letter-spacing:2.6px;color:var(--accent);font-weight:700}
+.caption h2{margin:3px 0 3px;font-size:clamp(20px,3.4vw,29px);line-height:1.12}
+.caption p{margin:0;color:rgba(255,244,226,.85);font-size:13px;line-height:1.5}
+.onair{position:absolute;right:16px;top:16px;color:#fff;background:rgba(10,6,4,.5);border:1px solid rgba(255,255,255,.2);
+  padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:2px;backdrop-filter:blur(8px);
+  display:flex;gap:8px;align-items:center}
+@media(max-width:640px){.caption p{display:none}}
+
+/* kontrol di dalam frame foto */
+.overlay-bar{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;
+  background:linear-gradient(135deg,rgba(10,6,4,.66),rgba(10,6,4,.42));
+  border:1px solid rgba(255,255,255,.20);border-radius:18px;padding:13px 16px;backdrop-filter:blur(10px)}
+.overlay-bar .toggle{color:rgba(255,244,226,.72)}
+.overlay-bar .toggle:hover{color:#fff}
+.overlay-bar .toggle[aria-pressed="true"]{color:var(--accent)}
+.overlay-bar .vol{color:rgba(255,244,226,.85)}
+.overlay-bar input[type=range]{background:rgba(255,255,255,.28)}
+@media(max-width:640px){.overlay-bar{left:10px;right:10px;bottom:10px;padding:11px 13px}
+  .caption{left:10px;top:10px}.onair{right:10px;top:10px}}
+.now{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.now .title{font-size:clamp(19px,3vw,25px);font-weight:800}
+.now .artist{color:var(--muted);font-size:14px}
+.now .era-of{color:var(--accent);font-size:12.5px;letter-spacing:1.6px;font-weight:700}
+.progress{display:flex;align-items:center;gap:11px;margin:13px 0 4px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;
+  background:var(--accent);border:3px solid #fff3;box-shadow:0 2px 10px var(--glow);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:none;cursor:pointer}
+#seek{flex:1}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.transport{display:flex;gap:8px;align-items:center}
+.tbtn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.10);color:#fff;font-size:17px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .2s,opacity .2s}
+.tbtn:hover:not(:disabled){transform:translateY(-1px);background:rgba(255,255,255,.20)}
+.tbtn.primary{width:54px;height:54px;font-size:20px;border:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;
+  box-shadow:0 8px 24px var(--glow)}
+body[data-era="digital"] .tbtn.primary{color:#fff}
+.tbtn:disabled{opacity:.38;cursor:default}
+.tbtn.loading{animation:tbtnPulse 1s ease-in-out infinite}
+@keyframes tbtnPulse{50%{opacity:.45}}
+.toggles{display:flex;gap:6px;align-items:center}
+.toggle{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;
+  padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;transition:color .2s,background .2s}
+.toggle::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3}
+.toggle:hover{color:var(--ink)}
+.toggle[aria-pressed="true"]{color:var(--accent)}
+.toggle[aria-pressed="true"]::before{opacity:1;box-shadow:0 0 8px var(--accent)}
+.btn{border:1px solid var(--line);background:rgba(127,110,90,.14);color:var(--ink);border-radius:999px;
+  padding:10px 17px;font-weight:650;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;border:none;
+  padding:12px 26px;font-size:16px;box-shadow:0 8px 24px var(--glow)}
+body[data-era="digital"] .btn.primary{color:#fff}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.vol{display:flex;align-items:center;gap:9px;color:var(--muted);margin-left:auto}
+.vol svg{flex:none;opacity:.8}
+#volume{width:min(170px,34vw)}
+.status{margin:12px 4px 0;font-size:13px;color:var(--muted);line-height:1.6;text-align:center}
+.status b{color:var(--accent)}
+
+/* bawah */
+.grid{display:grid;grid-template-columns:1.25fr .9fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.55}
+.track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+  color:var(--ink);border-radius:13px;padding:10px 12px;transition:background .2s,border-color .2s}
+.track:hover{background:rgba(127,110,90,.13)}
+.track.playing{border-color:var(--accent);background:rgba(255,170,80,.10)}
+.track .no{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;
+  background:rgba(127,110,90,.22);color:var(--accent)}
+.track.playing .no{background:var(--accent);color:#241505}
+.track .tt{flex:1;min-width:0}
+.track .tt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .tt span{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted)}
+.chip b{color:var(--accent);font-weight:700}
+.eqrows{margin-top:12px;display:grid;gap:8px}
+.eqrow{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.eqbar{height:8px;border-radius:6px;background:rgba(127,110,90,.22);position:relative;overflow:hidden}
+.eqbar i{position:absolute;left:50%;top:0;bottom:0;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:6px;transition:all .6s}
+.eqrow output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+form.add{display:grid;gap:9px;margin-top:6px}
+form.add input{background:rgba(127,110,90,.13);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  padding:11px 13px;font:inherit;font-size:14px;width:100%}
+form.add input::placeholder{color:var(--muted)}
+form.add .row{display:grid;grid-template-columns:1fr auto;gap:9px}
+.msg{font-size:13px;color:var(--accent);min-height:18px}
+body:not(.admin) .admin-only{display:none!important}
+body:not(.studio) .studio-only{display:none!important}
+body:not(.studio) .grid{display:none}
+body.studio .scene,body.studio .status,body.studio .tagline{display:none}
+.studio-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:2px 0 16px}
+.studio-head h2{margin:0;font-size:clamp(22px,3.6vw,32px)}
+.studio-head p{color:var(--muted);margin:4px 0 0;font-size:13.5px;line-height:1.55;max-width:640px}
+.studio-preview{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:7px 8px 7px 16px;backdrop-filter:blur(8px);max-width:100%}
+.studio-preview span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.studio-preview .btn{padding:8px 16px;flex:none}
+.modal{position:fixed;inset:0;background:rgba(8,5,3,.62);display:none;place-items:center;z-index:50;padding:18px}
+.modal.open{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(360px,100%);backdrop-filter:blur(14px)}
+.modal h3{margin:0 0 6px}.modal p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.modal input{width:100%;background:rgba(127,110,90,.13);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  padding:12px 14px;font:inherit;font-size:17px;letter-spacing:4px;text-align:center}
+.modal .row{display:flex;gap:9px;margin-top:13px}.modal .row .btn{flex:1}
+.empty{color:var(--muted);font-size:14px;line-height:1.6;border:1px dashed var(--line);border-radius:13px;padding:16px;text-align:center}
+/* generator lirik (admin) */
+.lyric-card{margin-top:16px}
+.lyric-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.era-badge{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--accent);
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(127,110,90,.13)}
+.lg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.lg-grid .full{grid-column:1/-1}
+@media(max-width:760px){.lg-grid{grid-template-columns:1fr}}
+.lg-field{display:grid;gap:6px}
+.lg-field label{font-size:12.5px;font-weight:650;color:var(--muted);letter-spacing:.4px}
+.lg-field input,.lg-field select,.lg-field textarea{background:rgba(127,110,90,.13);
+  border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 13px;
+  font:inherit;font-size:14px;width:100%;min-height:44px}
+.lg-field textarea{resize:vertical;line-height:1.6}
+.lg-field select option{color:#241505}
+.lg-field input::placeholder,.lg-field textarea::placeholder{color:var(--muted)}
+.lg-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:760px){.lg-row{grid-template-columns:1fr}}
+.lg-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+.lg-actions .btn{min-height:44px}
+.lg-out{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.lg-out.show{display:block}
+.lg-out h4{margin:0;font-size:clamp(20px,3vw,26px)}
+.lg-meaning{color:var(--muted);font-size:13.5px;line-height:1.6;margin:5px 0 12px}
+.lg-count{font-size:12px;color:var(--muted);text-align:right}
+.lg-count.over{color:#ff7a6b;font-weight:700}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.7}
+</style>
+</head>
+<body data-era="tabung">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Radio <span class="thin">Lintas Masa</span></h1>
+      <p class="tagline">Satu radio, empat zaman. Putar kenop waktunya — radio, meja, dan suaranya ikut berpindah era.</p>
+    </div>
+    <span style="display:flex;gap:9px;align-items:center">
+      <span class="badge"><span class="dot" id="onairDot"></span><span id="onairText">STANDBY</span></span>
+      <button class="btn" id="adminBtn" style="padding:7px 15px;font-size:13px">Studio · Playlist &amp; Lirik</button>
+    </span>
+  </header>
+
+  <nav class="timeline" id="timeline" aria-label="Pilih era"></nav>
+
+  <section class="scene" id="scene" aria-label="Radio di atas meja">
+    <div class="grade"></div><div class="flicker"></div><div class="vig"></div><div class="grain"></div>
+    <div class="caption">
+      <div class="freq" id="capFreq"></div>
+      <h2 id="capName"></h2>
+      <p id="capDesc"></p>
+    </div>
+    <div class="onair"><span class="dot" id="onairDot2"></span><span id="onairText2">STANDBY</span></div>
+  <div class="overlay-bar">
+    <div class="controls">
+      <div class="transport">
+        <button class="tbtn" id="prevBtn" type="button" title="Lagu sebelumnya" aria-label="Lagu sebelumnya">⏮</button>
+        <button class="tbtn primary" id="playBtn" type="button" title="Putar" aria-label="Putar">▶</button>
+        <button class="tbtn" id="pauseBtn" type="button" title="Jeda" aria-label="Jeda">❚❚</button>
+        <button class="tbtn" id="nextBtn" type="button" title="Lagu berikutnya" aria-label="Lagu berikutnya">⏭</button>
+      </div>
+      <div class="toggles">
+        <button class="toggle" id="eqBtn" aria-pressed="true" title="EQ khas era (Web Audio)">EQ</button>
+        <button class="toggle" id="noiseBtn" aria-pressed="true" title="Desis / kresek / dengung khas era">Noise</button>
+      </div>
+      <label class="vol" title="Volume">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <input type="range" id="volume" min="0" max="100" value="85" aria-label="Volume">
+      </label>
+    </div>
+    </div>
+    <div class="tuning-flash" id="flash"></div>
+  </section>
+    <p class="status" id="status"></p>
+
+  <section class="studio-only studio-head" aria-label="Halaman studio">
+    <div>
+      <h2>Studio Lintas Masa</h2>
+      <p>Halaman khusus pengelola: atur playlist tiap era dan buat lirik lagu baru. Pendengar hanya melihat halaman radio — halaman ini terkunci PIN dan beralamat <b>#studio</b>.</p>
+    </div>
+    <div style="display:grid;gap:9px;justify-items:end">
+      <button class="btn" id="backRadioBtn" type="button">← Kembali ke Radio</button>
+      <div class="studio-preview">
+        <span id="studioNow">Belum ada lagu di era ini</span>
+        <button class="btn primary" id="studioPlayBtn" type="button">▶ Putar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card admin-only studio-only">
+      <h3 id="plTitle">Playlist</h3>
+      <p class="sub" id="plSub"></p>
+      <div id="trackList"></div>
+    </section>
+    <div style="display:grid;gap:16px;align-content:start">
+      <section class="card admin-only studio-only">
+        <h3>Tambah lagu Suno / Treblo ke era ini</h3>
+        <p class="sub">Tempel link <b>suno.com/song/…</b>, <b>treblo.com/song/…</b>, URL audio CDN Treblo (<b>cdn.treblo.com/generations3/audio_…ogg</b>), UUID lagu Suno, atau URL audio langsung. Lagu tersimpan di browser ini, masuk playlist era yang sedang aktif.</p>
+        <form class="add" id="addForm">
+          <input id="addUrl" placeholder="Link Suno / Treblo / URL audio…" autocomplete="off">
+          <div class="row">
+            <input id="addTitle" placeholder="Judul lagu (opsional)" autocomplete="off">
+            <button class="btn primary" type="submit" style="padding:10px 20px">Tambah</button>
+          </div>
+          <div class="msg" id="addMsg"></div>
+        </form>
+      </section>
+      <section class="card admin-only studio-only">
+        <h3>Alat admin</h3>
+        <p class="sub">Playlist tersimpan di browser ini. Ekspor untuk cadangan / dipindah, impor untuk memulihkannya. Pendengar di perangkat lain baru melihat lagu setelah playlist ditanam ke situs atau disimpan di server.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:9px">
+          <button class="btn" id="exportBtn">Ekspor playlist</button>
+          <button class="btn" id="importBtn">Impor playlist</button>
+          <input type="file" id="importFile" accept="application/json" hidden>
+          <button class="btn" id="clearBtn">Kosongkan era ini</button>
+          <button class="btn" id="lockStudioBtn" type="button">Kunci studio</button>
+        </div>
+        <form class="add" id="pinForm" style="margin-top:14px">
+          <div class="row">
+            <input id="newPin" inputmode="numeric" placeholder="PIN admin baru (min. 4 angka)" autocomplete="off">
+            <button class="btn" type="submit">Ganti PIN</button>
+          </div>
+          <div class="msg" id="pinMsg"></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <section class="card admin-only studio-only lyric-card" id="lyricCard">
+    <div class="lyric-head">
+      <div>
+        <h3>Generator Lirik Lintas Masa</h3>
+        <p class="sub" style="margin-bottom:0">Bikin lagu baru untuk era yang sedang aktif — diksi, genre, instrumen, dan tempo mengikuti zamannya. Hasilnya lirik + style prompt siap tempel ke Suno atau Treblo. Efek radio (kresek/EQ) tidak diminta ke generator, karena sudah ditambahkan pemutar ini.</p>
+      </div>
+      <span class="era-badge" id="lgEraBadge">1938 · GELOMBANG EMAS</span>
+    </div>
+
+    <div class="lg-grid">
+      <div class="lg-field">
+        <label for="lgTitle">Judul lagu (opsional — kosongkan biar dibuatkan)</label>
+        <input id="lgTitle" placeholder="mis. Surat yang Tak Sampai" autocomplete="off">
+      </div>
+      <div class="lg-field">
+        <label for="lgGenre">Genre khas era ini</label>
+        <select id="lgGenre"></select>
+      </div>
+      <div class="lg-field full">
+        <label for="lgTheme">Tema / cerita lagu</label>
+        <textarea id="lgTheme" rows="3" placeholder="Ceritakan lagunya: siapa, di mana, apa yang terjadi, apa yang berubah di akhir…"></textarea>
+      </div>
+    </div>
+
+    <div class="lg-row" style="margin-top:14px">
+      <div class="lg-field">
+        <label for="lgMood">Suasana</label>
+        <select id="lgMood">
+          <option>Rindu</option><option>Romantis</option><option>Sendu</option>
+          <option>Bahagia</option><option>Semangat</option><option>Jenaka</option>
+          <option>Perenungan / pulang</option>
+        </select>
+      </div>
+      <div class="lg-field">
+        <label for="lgVocal">Vokal</label>
+        <select id="lgVocal">
+          <option value="pria">Pria</option>
+          <option value="wanita">Wanita</option>
+          <option value="duet">Duet pria + wanita</option>
+          <option value="instrumental">Instrumental</option>
+        </select>
+      </div>
+      <div class="lg-field">
+        <label for="lgLang">Bahasa lirik</label>
+        <select id="lgLang">
+          <option value="id">Indonesia</option>
+          <option value="en">Inggris</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lg-grid">
+      <div class="lg-field">
+        <label for="lgKey">Gemini API key (opsional — untuk lirik AI; tersimpan hanya di browser ini)</label>
+        <input id="lgKey" type="password" placeholder="Tempel API key Gemini… kosong = draf lokal tanpa key" autocomplete="off">
+      </div>
+      <div class="lg-field">
+        <label for="lgHistory">Riwayat hasil di browser ini</label>
+        <select id="lgHistory"><option value="">— belum ada riwayat —</option></select>
+      </div>
+    </div>
+
+    <div class="lg-actions">
+      <button class="btn primary" id="lgGenerate" type="button">✍️ Buat lirik era ini</button>
+      <button class="btn" id="lgRandom" type="button">🎲 Tema acak</button>
+      <button class="btn" id="lgLoadHistory" type="button">Muat riwayat</button>
+      <span class="msg" id="lgMsg"></span>
+    </div>
+
+    <div class="lg-out" id="lgOut">
+      <h4 id="lgOutTitle">—</h4>
+      <p class="lg-meaning" id="lgMeaning"></p>
+      <div class="lg-grid">
+        <div class="lg-field">
+          <label for="lgLyrics">Lirik (bisa diedit sebelum disalin)</label>
+          <textarea id="lgLyrics" rows="20" spellcheck="false"></textarea>
+        </div>
+        <div class="lg-field">
+          <label for="lgStyle">Style prompt Suno / Treblo (bisa diedit)</label>
+          <textarea id="lgStyle" rows="20" spellcheck="false"></textarea>
+          <div class="lg-count" id="lgStyleCount"></div>
+        </div>
+      </div>
+      <div class="lg-actions">
+        <button class="btn" id="lgCopyLyrics" type="button">Salin lirik</button>
+        <button class="btn" id="lgCopyStyle" type="button">Salin style</button>
+        <button class="btn" id="lgCopyAll" type="button">Salin semua</button>
+        <button class="btn" id="lgDownload" type="button">Unduh .txt</button>
+        <button class="btn" id="lgUseTitle" type="button">Pakai judul untuk playlist ↑</button>
+        <a class="btn" href="https://suno.com/create" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Buka Suno ↗</a>
+        <a class="btn" href="https://treblo.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Buka Treblo ↗</a>
+        <span class="msg" id="lgCopyMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Radio Lintas Masa · musik dari URL Suno (lewat server mysuno) &amp; Treblo (CDN) · EQ &amp; efek era diproses langsung di browser (Web Audio)<br>
+    Kreasi Apps — dari apahudi untuk negeri
+  </footer>
+</div>
+
+<div class="modal" id="pinModal" role="dialog" aria-label="Masuk mode admin">
+  <div class="box">
+    <h3>Studio Lintas Masa</h3>
+    <p>Masukkan PIN untuk masuk halaman Studio — kelola playlist dan buat lirik. Di halaman radio, pendengar tidak melihat keduanya.</p>
+    <input id="pinInput" inputmode="numeric" type="password" placeholder="••••" autocomplete="off">
+    <div class="msg" id="pinErr" style="margin-top:9px"></div>
+    <div class="row">
+      <button class="btn" id="pinCancel">Batal</button>
+      <button class="btn primary" id="pinOk">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const AUDIO = id => "https://mysuno.stb.biz.id/api/audio/" + id;
+/* Proxy CORS cadangan berurutan: mysuno belum mengirim header CORS, jadi
+   unduhan Blob untuk EQ mengandalkan proxy. Satu proxy down tidak boleh
+   mematikan EQ — coba berikutnya. Dicek 2026-12-25 dini hari: AllOrigins
+   500/522 dan CodeTabs 521 sedang down, corsproxy.io/cors.lol kini minta
+   API key; Corsfix menolak akses langsung tapi menerima fetch browser
+   berheader Origin, jadi ia cadangan yang hidup untuk jalur ini. */
+const PROXIES = [
+  url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+  url => "https://proxy.corsfix.com/?" + url,
+  url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url),
+];
+const PROXY = PROXIES[0];
+/* Sinyal abort gabungan: batal dari pemanggil (ganti lagu) atau timeout
+   per percobaan, supaya proxy yang menggantung tidak menahan lagu. */
+function attemptSignal(signal,ms){
+  const ctl=new AbortController();
+  const to=setTimeout(()=>ctl.abort(new Error("timeout proxy")),ms);
+  if(signal){
+    if(signal.aborted)ctl.abort(signal.reason);
+    else signal.addEventListener("abort",()=>ctl.abort(signal.reason),{once:true});
+  }
+  return {signal:ctl.signal,done:()=>clearTimeout(to)};
+}
+/* Sumber lagu dari URL-nya: Suno (mysuno), Treblo (CDN), atau audio langsung. */
+function sourceOf(url){
+  const u=String(url||"").toLowerCase();
+  if(u.includes("treblo.com"))return "Treblo";
+  if(u.includes("mysuno")||u.includes("suno.com"))return "Suno";
+  return "URL audio";
+}
+/* Link treblo.com/song/<id> tidak memuat URL audionya secara langsung:
+   file aslinya di cdn.treblo.com/generations3/audio_<id-internal>_<n>.ogg
+   dengan id internal yang berbeda dari id lagu. Resolver ini membaca HTML
+   halaman lagu (langsung, lalu lewat proxy) dan mengekstrak URL CDN itu. */
+function extractTrebloAudio(html){
+  const clean=String(html||"").replace(/\\\//g,"/").replace(/\\u002[fF]/g,"/");
+  const found=clean.match(/https:\/\/cdn\.treblo\.com\/generations3\/audio_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_\d+\.(?:ogg|mp3|m4a)/gi);
+  if(!found||!found.length)return null;
+  return [...new Set(found.map(u=>u.toLowerCase()))][0];
+}
+async function resolveTrebloSong(songUrl){
+  for(const u of [songUrl,...PROXIES.map(px=>px(songUrl))]){
+    try{
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),15000);
+      const res=await fetch(u,{signal:ctl.signal}); clearTimeout(to);
+      if(!res.ok)continue;
+      const audio=extractTrebloAudio(await res.text());
+      if(audio)return audio;
+    }catch(e){/* coba jalur berikutnya */}
+  }
+  return null;
+}
+const T = (title,id)=>({title,artist:"Budijoi",url:AUDIO(id)});
+
+const ERAS = [
+{
+  id:"tabung", year:"1938", name:"Gelombang Emas", full:"Era Tabung · 1938", img:"assets/era-1938.svg",
+  freq:"AM 720 kHz · GELOMBANG MENENGAH",
+  desc:"Radio tabung kabinet kayu di atas meja jati ukir. Suara mono sempit khas AM lama: kresek, dengung tabung, dan goyangan putaran.",
+  plSub:"Lagu-lagu sendu dan perenungan, seolah disiarkan dari studio berdinding kayu.",
+  radio:"Radio tabung kayu", table:"Meja jati ukir",
+  eq:{hp:320,lp:3400,low:-9,mid:5,midF:1100,high:-12,drive:.55,width:0,reverb:.20,hum:.005,
+      noise:.020,noiseType:"crackle",noiseF:2400,wobble:.0018,comp:-18},
+  chips:[["Rentang","320 Hz – 3,4 kHz"],["Mode","Mono"],["Efek","Kresek + dengung 50 Hz + ruang kayu"],["Karakter","Hangat, sempit, nostalgia"]],
+  tracks:[],
+},
+{
+  id:"transistor", year:"1968", name:"Gelombang Transistor", full:"Era Transistor · 1968", img:"assets/era-1968.svg",
+  freq:"AM 990 kHz · RADIO PORTABEL",
+  desc:"Radio transistor krem-teal di meja formika. Bass mulai terasa, desis AM tipis, vokal menonjol seperti siaran sore.",
+  plSub:"Lagu cinta dan rindu ala siaran sore — diputar untuk yang sedang menunggu kabar.",
+  radio:"Radio transistor portabel", table:"Meja formika",
+  eq:{hp:140,lp:5600,low:3,mid:2.5,midF:900,high:-6,drive:.28,width:.25,reverb:.09,hum:0,
+      noise:.007,noiseType:"hiss",noiseF:3200,wobble:.0008,comp:-16},
+  chips:[["Rentang","140 Hz – 5,6 kHz"],["Mode","Mono lebar"],["Efek","Desis AM tipis"],["Karakter","Hangat, vokal menonjol"]],
+  tracks:[],
+},
+{
+  id:"kaset", year:"1987", name:"Frekuensi Kaset", full:"Era Kaset · 1987", img:"assets/era-1987.svg",
+  freq:"FM 101,7 MHz · STEREO",
+  desc:"Boombox silver di meja kaca, cahaya neon magenta-cyan. EQ bentuk V: bass nendang, treble kinclong, desis pita nyaris hilang.",
+  plSub:"Lagu jenaka dan semangat muda — volume boleh dinaikkan, tetangga sudah paham.",
+  radio:"Boombox kaset stereo", table:"Meja kaca",
+  eq:{hp:45,lp:14000,low:6,mid:-2.5,midF:1000,high:5,drive:.14,width:.92,reverb:.045,hum:0,
+      noise:.0024,noiseType:"tape",noiseF:6500,wobble:.0004,comp:-13},
+  chips:[["Rentang","45 Hz – 14 kHz"],["Mode","Stereo"],["Efek","Desis pita sangat tipis"],["Karakter","EQ V-shape, bass + treble"]],
+  tracks:[],
+},
+{
+  id:"digital", year:"2026", name:"Sinyal Digital", full:"Era Digital · 2026", img:"assets/era-2026.svg",
+  freq:"STREAMING · HI-RES 24-BIT",
+  desc:"Radio pintar minimalis di meja kayu muda. Suara penuh stereo, jernih sampai ujung frekuensi, tanpa desis sama sekali.",
+  plSub:"Rilisan paling segar — didengar apa adanya, persis seperti file aslinya.",
+  radio:"Radio pintar minimalis", table:"Meja kayu muda",
+  eq:{hp:20,lp:19500,low:1.2,mid:0,midF:1000,high:1.6,drive:0,width:1,reverb:0,hum:0,
+      noise:0,noiseType:"none",noiseF:8000,wobble:0,comp:-10},
+  chips:[["Rentang","20 Hz – 19,5 kHz"],["Mode","Stereo penuh"],["Efek","Tanpa noise"],["Karakter","Jernih, datar, modern"]],
+  tracks:[],
+},
+];
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+let eraIdx=0, trackIdx=0, playing=false, noiseOn=true, eqWanted=true, downloading=false;
+let audio=null, actx=null, graph=null, noiseNodes=null, humNodes=null;
+let mode=null; // "eq-blob" | "direct"
+const eqActive=()=>mode==="eq-blob";
+let playlist={tabung:[],transistor:[],kaset:[],digital:[]};
+try{
+  const saved=JSON.parse(localStorage.getItem("rlm-playlist")||"null");
+  if(saved) for(const k in playlist) if(Array.isArray(saved[k])) playlist[k]=saved[k];
+}catch(e){}
+function savePlaylist(){ try{localStorage.setItem("rlm-playlist",JSON.stringify(playlist));}catch(e){} }
+const era=()=>ERAS[eraIdx];
+const tracks=()=>playlist[era().id]||[];
+const track=()=>tracks()[trackIdx];
+const vol=()=>$("#volume").value/100;
+
+/* ---------- UI statis ---------- */
+$("#timeline").innerHTML=ERAS.map((e,i)=>`
+  <button class="era-btn" data-i="${i}" aria-label="Era ${e.full}">
+    <span class="yr">${e.year}</span>
+    <span class="nm">${e.name}</span>
+  </button>`).join("");
+const scene=$("#scene");
+ERAS.forEach(e=>{
+  const im=document.createElement("img");
+  im.className="photo"; im.src=e.img; im.alt=e.radio+" di atas "+e.table.toLowerCase();
+  im.dataset.era=e.id; scene.prepend(im);
+});
+document.querySelectorAll(".era-btn").forEach(b=>b.onclick=()=>setEra(+b.dataset.i));
+function fmt(s){ if(!isFinite(s))return"0:00"; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function renderEra(){
+  const e=era();
+  document.body.dataset.era=e.id;
+  document.querySelectorAll(".era-btn").forEach((b,i)=>b.classList.toggle("active",i===eraIdx));
+  document.querySelectorAll("img.photo").forEach(im=>im.classList.toggle("show",im.dataset.era===e.id));
+  $("#capFreq").textContent=e.freq;
+  $("#capName").textContent=e.name+" · "+e.year;
+  $("#capDesc").textContent=e.desc;
+  $("#plTitle").textContent="Playlist "+e.name+" ("+e.year+")";
+  $("#plSub").textContent=e.plSub;
+  if(typeof updateLyricEra==="function")updateLyricEra();
+  renderTracks(); renderNow(); updateStatus();
+}
+function updateStudioBar(){
+  const btn=$("#studioPlayBtn"), label=$("#studioNow");
+  if(!btn||!label)return;
+  const t=track();
+  label.textContent=t?("♪ "+t.title+" · "+era().year):"Belum ada lagu di era ini";
+  btn.disabled=!t;
+  btn.style.opacity=t?"":"0.45";
+  btn.textContent=downloading?"Mengunduh…":(playing?"❚❚ Jeda":"▶ Putar");
+}
+function renderTracks(){
+  if(!tracks().length){
+    $("#trackList").innerHTML='<div class="empty">Playlist era ini masih kosong.<br>Tambahkan lagu Suno/Treblo lewat form di samping.</div>';
+    updateStudioBar();
+    return;
+  }
+  $("#trackList").innerHTML=tracks().map((t,i)=>`
+    <div style="display:flex;align-items:center">
+      <button class="track ${i===trackIdx?"playing":""}" data-i="${i}" style="flex:1">
+        <span class="no">${i===trackIdx&&playing?"♪":i+1}</span>
+        <span class="tt"><b>${escapeHtml(t.title)}</b><span>${escapeHtml((t.artist||sourceOf(t.url))===sourceOf(t.url)?sourceOf(t.url):(t.artist+" · "+sourceOf(t.url)))}</span></span>
+        <span>${i===trackIdx?(playing?"▶":"❚❚"):""}</span>
+      </button>
+      ${true?`<button data-del="${i}" title="Hapus lagu ini" style="border:none;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;padding:6px">×</button>`:""}
+    </div>`).join("");
+  document.querySelectorAll(".track").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(i===trackIdx) togglePlay(); else { trackIdx=i; loadTrack(true); }
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.del, wasCurrent=i===trackIdx;
+    playlist[era().id].splice(i,1); savePlaylist();
+    if(trackIdx>=tracks().length)trackIdx=Math.max(0,tracks().length-1);
+    renderTracks(); renderNow();
+    if(wasCurrent){ stopPlayback(); if(tracks().length)loadTrack(false); }
+  });
+  updateStudioBar();
+}
+/* Play bar tanpa judul: hanya prev/play/pause/next + EQ + Noise + volume.
+   Judul lagu hanya tampil di Studio (admin) dan judul tab browser. */
+function syncTransport(){
+  const has=!!track();
+  const play=$("#playBtn"),pause=$("#pauseBtn"),prev=$("#prevBtn"),next=$("#nextBtn");
+  if(!play)return;
+  play.disabled=!has||playing;
+  pause.disabled=!has||!playing;
+  prev.disabled=!has; next.disabled=!has;
+  play.classList.toggle("loading",downloading);
+  play.title=downloading?"Mengunduh lagu untuk EQ…":"Putar";
+  updateStudioBar();
+}
+function renderNow(){
+  const t=track();
+  document.title=t?("♪ "+t.title+" · Radio Lintas Masa "+era().year):("Radio Lintas Masa "+era().year);
+  syncTransport();
+}
+function updateStatus(extra){
+  const m = !tracks().length ? "Era ini belum punya lagu. Playlist dikelola di halaman <b>Studio</b> (tombol di kanan atas); pendengar tidak melihat daftar lagunya."
+    : !eqWanted ? "<b>EQ dimatikan:</b> lagu diputar streaming langsung apa adanya (noise era tetap bisa menyala)."
+    : mode===null ? "Tekan Putar — lagu diunduh sekali ke browser supaya EQ era bisa bekerja penuh, lalu tersimpan di cache selama halaman terbuka."
+    : mode==="eq-blob" ? "<b>EQ era aktif penuh</b> (filter, lebar stereo, saturasi, ruang, kompresor). Lagu sudah terunduh ke browser, jadi geser posisi dan ganti era terasa instan."
+    : "<b>Mode langsung:</b> unduhan untuk EQ gagal, lagu diputar streaming apa adanya + noise era.";
+  $("#status").innerHTML=(extra?extra+"<br>":"")+m;
+}
+
+/* ---------- Web Audio graph ---------- */
+function impulse(dur,decay){
+  const rate=actx.sampleRate,len=rate*dur,buf=actx.createBuffer(2,len,rate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
+  return buf;
+}
+function ensureCtx(){
+  if(actx){ if(actx.state==="suspended")actx.resume(); return; }
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  const hp=actx.createBiquadFilter(); hp.type="highpass";
+  const lp=actx.createBiquadFilter(); lp.type="lowpass";
+  const low=actx.createBiquadFilter(); low.type="lowshelf"; low.frequency.value=180;
+  const mid=actx.createBiquadFilter(); mid.type="peaking"; mid.Q.value=.9;
+  const high=actx.createBiquadFilter(); high.type="highshelf"; high.frequency.value=6500;
+  /* lebar stereo: outL=aL+bR, outR=bL+aR (width 0=mono, 1=stereo penuh) */
+  const split=actx.createChannelSplitter(2), merge=actx.createChannelMerger(2);
+  const gLL=actx.createGain(),gRL=actx.createGain(),gLR=actx.createGain(),gRR=actx.createGain();
+  split.connect(gLL,0); split.connect(gLR,0); split.connect(gRL,1); split.connect(gRR,1);
+  gLL.connect(merge,0,0); gRL.connect(merge,0,0); gLR.connect(merge,0,1); gRR.connect(merge,0,1);
+  const shaper=actx.createWaveShaper();
+  const dry=actx.createGain(), wet=actx.createGain(), verb=actx.createConvolver();
+  verb.buffer=impulse(1.6,2.6);
+  const comp=actx.createDynamicsCompressor();
+  const master=actx.createGain();
+  const analyser=actx.createAnalyser(); analyser.fftSize=256;
+  hp.connect(lp); lp.connect(low); low.connect(mid); mid.connect(high); high.connect(split);
+  merge.connect(shaper); shaper.connect(dry); shaper.connect(verb); verb.connect(wet);
+  dry.connect(comp); wet.connect(comp); comp.connect(master);
+  master.connect(analyser); analyser.connect(actx.destination);
+  graph={hp,lp,low,mid,high,gLL,gRL,gLR,gRR,shaper,dry,wet,comp,master,analyser,src:null};
+  startNoise(); startHum(); applyEq(); setVolume();
+}
+function driveCurve(k){
+  const n=512,c=new Float32Array(n);
+  for(let i=0;i<n;i++){const x=i/(n-1)*2-1; c[i]=k===0?x:Math.tanh((1+k*3)*x)/Math.tanh(1+k*3);}
+  return c;
+}
+function applyEq(){
+  if(!graph)return;
+  const q=era().eq,t=actx.currentTime,r=(p,v)=>p.setTargetAtTime(v,t,.12);
+  r(graph.hp.frequency,q.hp); r(graph.lp.frequency,q.lp);
+  r(graph.low.gain,q.low); r(graph.mid.gain,q.mid); r(graph.mid.frequency,q.midF);
+  r(graph.high.gain,q.high); r(graph.comp.threshold,q.comp);
+  const a=(1+q.width)/2,b=(1-q.width)/2;
+  r(graph.gLL.gain,a); r(graph.gRR.gain,a); r(graph.gRL.gain,b); r(graph.gLR.gain,b);
+  r(graph.dry.gain,1-q.reverb*.55); r(graph.wet.gain,q.reverb);
+  graph.shaper.curve=driveCurve(q.drive);
+  if(noiseNodes){
+    r(noiseNodes.f.frequency,q.noiseF);
+    r(noiseNodes.gain.gain,noiseOn&&playing?q.noise*vol():0);
+  }
+  if(humNodes) r(humNodes.gain.gain,noiseOn&&playing?q.hum*vol():0);
+}
+function startNoise(){
+  const len=actx.sampleRate*2,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);
+  let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=w*.5+last*2.4;}
+  const src=actx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const f=actx.createBiquadFilter(); f.type="bandpass"; f.Q.value=.4;
+  const g=actx.createGain(); g.gain.value=0;
+  src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
+  noiseNodes={src,f,gain:g};
+}
+function startHum(){
+  const g=actx.createGain(); g.gain.value=0;
+  [50,100].forEach((fq,i)=>{
+    const o=actx.createOscillator(); o.type="sine"; o.frequency.value=fq;
+    const og=actx.createGain(); og.gain.value=i?0.45:1;
+    o.connect(og); og.connect(g); o.start();
+  });
+  g.connect(actx.destination);
+  humNodes={gain:g};
+}
+let crackling=false;
+function cracklePop(){
+  if(crackling)return; crackling=true;
+  (function pop(){
+    if(!actx||!noiseOn||!playing||era().eq.noiseType!=="crackle"){crackling=false;return;}
+    const dur=.01+Math.random()*.035,buf=actx.createBuffer(1,Math.max(1,actx.sampleRate*dur|0),actx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+    const s=actx.createBufferSource(); s.buffer=buf;
+    const g=actx.createGain(); g.gain.value=(.04+Math.random()*.13)*vol();
+    const f=actx.createBiquadFilter(); f.type="highpass"; f.frequency.value=800;
+    s.connect(f); f.connect(g); g.connect(actx.destination); s.start();
+    setTimeout(pop,110+Math.random()*1300);
+  })();
+}
+function tuningStatic(){
+  ensureCtx();
+  const t=actx.currentTime;
+  if(noiseNodes){
+    noiseNodes.gain.gain.cancelScheduledValues(t);
+    noiseNodes.gain.gain.setValueAtTime(.13*vol(),t);
+    noiseNodes.gain.gain.exponentialRampToValueAtTime(Math.max(noiseOn&&playing?era().eq.noise*vol():.0001,.0001),t+.7);
+  }
+  /* siulan heterodyne khas memutar kenop AM */
+  if(era().id==="tabung"||era().id==="transistor"){
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(1900,t);
+    o.frequency.exponentialRampToValueAtTime(650,t+.55);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.016*vol(),t+.12);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.65);
+  }
+  const f=$("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+}
+
+/* ---------- EQ yang benar-benar bekerja ----------
+   Web Audio hanya boleh mengolah audio same-origin / berizin CORS.
+   Server mysuno belum mengirim header CORS, jadi lagu diunduh dulu
+   menjadi Blob di browser (langsung bila CORS nanti aktif — CDN Treblo
+   sudah mengizinkannya — kalau tidak lewat proxy CORS cadangan
+   berurutan), lalu diputar dari Blob itu: EQ, seek, dan ganti era
+   semuanya bekerja penuh. Blob di-cache selama halaman terbuka. */
+const blobCache=new Map(); // url lagu -> objectURL
+let fetchAbort=null;
+async function fetchBlob(url,onProgress,signal){
+  const attempts=[url,...PROXIES.map(px=>px(url))];
+  let lastErr=null;
+  for(const u of attempts){
+    const att=attemptSignal(signal,60000);
+    try{
+      const res=await fetch(u,{signal:att.signal});
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      const ctype=(res.headers.get("content-type")||"").toLowerCase();
+      if(ctype.includes("text/html")) throw new Error("proxy mengembalikan halaman HTML, bukan audio");
+      const total=+res.headers.get("content-length")||0;
+      if(!res.body||!res.body.getReader){
+        const b=await res.blob(); if(b.size<10000)throw new Error("file terlalu kecil"); att.done(); return b;
+      }
+      const reader=res.body.getReader(), chunks=[]; let got=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        chunks.push(value); got+=value.length;
+        if(onProgress)onProgress(got,total);
+      }
+      const blob=new Blob(chunks,{type:res.headers.get("content-type")||"audio/mp4"});
+      if(blob.size<10000)throw new Error("file terlalu kecil");
+      att.done();
+      return blob;
+    }catch(e){
+      att.done();
+      if(signal&&signal.aborted)throw e; /* ganti lagu: berhenti, bukan coba proxy lain */
+      lastErr=e; /* coba jalur berikutnya */
+    }
+  }
+  throw lastErr||new Error("unduhan gagal");
+}
+async function blobUrlFor(url,onProgress,signal){
+  if(blobCache.has(url))return blobCache.get(url);
+  const blob=await fetchBlob(url,onProgress,signal);
+  const obj=URL.createObjectURL(blob);
+  blobCache.set(url,obj);
+  return obj;
+}
+function makeAudio(src,useEq,startAt){
+  if(audio){ audio.pause(); audio.removeAttribute("src"); }
+  if(graph&&graph.src){ try{graph.src.disconnect();}catch(e){} graph.src=null; }
+  audio=new Audio();
+  audio.preload="auto"; audio.src=src; audio.preservesPitch=false;
+  if(useEq&&graph){ graph.src=actx.createMediaElementSource(audio); graph.src.connect(graph.hp); }
+  const el=audio;
+  if(startAt)audio.addEventListener("loadedmetadata",()=>{try{audio.currentTime=startAt;}catch(e){}},{once:true});
+  audio.addEventListener("timeupdate",()=>{if(audio===el)onTime();});
+  audio.addEventListener("loadedmetadata",()=>{if(audio===el)onTime();});
+  audio.addEventListener("ended",()=>{if(audio===el)step(1,true);});
+  audio.addEventListener("error",()=>{
+    if(audio!==el)return;
+    if(mode==="eq-blob"){ mode="direct"; updateStatus("Putaran dari unduhan gagal, beralih ke streaming langsung."); loadTrack(playing,0,true); }
+    else updateStatus("Lagu gagal dimuat dari server sumbernya — coba lagu berikutnya.");
+  });
+  setVolume();
+}
+let loadToken=0;
+async function loadTrack(autoplay,startAt,keepMode){
+  const my=++loadToken;
+  const t=track();
+  renderTracks(); renderNow();
+  if(!t){ stopPlayback(); updateStatus(); return; }
+
+  ensureCtx();
+  if(fetchAbort)fetchAbort.abort();
+  if(eqWanted&&!(keepMode&&mode==="direct")){
+    const cached=blobCache.has(t.url);
+    if(!cached){
+      downloading=true; syncTransport();
+      updateStatus("Mengunduh lagu ke browser supaya EQ era bisa bekerja…");
+    }
+    fetchAbort=new AbortController();
+    try{
+      let lastShown=0;
+      const src=await blobUrlFor(t.url,(got,total)=>{
+        const now=Date.now(); if(now-lastShown<250)return; lastShown=now;
+        const txt=total?Math.round(got/total*100)+"%":(got/1048576).toFixed(1)+" MB";
+        updateStatus("Mengunduh lagu ke browser supaya EQ era bisa bekerja… <b>"+txt+"</b>");
+      },fetchAbort.signal);
+      downloading=false;
+      if(my!==loadToken){syncTransport();return;}
+      mode="eq-blob";
+      makeAudio(src,true,startAt||0);
+    }catch(e){
+      downloading=false;
+      if(my!==loadToken||e.name==="AbortError"){syncTransport();return;}
+      mode="direct";
+      makeAudio(t.url,false,startAt||0);
+      updateStatus("Unduhan untuk EQ gagal ("+escapeHtml(e.message||"jaringan")+"), lagu diputar streaming langsung + noise era.");
+      applyEq();
+      if(autoplay)play(); else syncTransport();
+      return;
+    }
+  }else{
+    mode="direct";
+    makeAudio(t.url,false,startAt||0);
+  }
+  applyEq(); updateStatus();
+  if(autoplay)play(); else syncTransport();
+  prefetchNext();
+}
+function prefetchNext(){
+  if(!eqWanted||tracks().length<2)return;
+  const nxt=tracks()[(trackIdx+1)%tracks().length];
+  if(!nxt||blobCache.has(nxt.url))return;
+  setTimeout(()=>{ blobUrlFor(nxt.url,null,null).catch(()=>{}); },2500);
+}
+function stopPlayback(){
+  if(audio){ audio.pause(); }
+  playing=false; document.body.classList.remove("playing");
+  setOnAir(false); syncTransport();
+  applyEq(); renderTracks();
+}
+function setOnAir(on){
+  ["onairDot","onairDot2"].forEach(id=>document.getElementById(id).classList.toggle("on",on));
+  const txt=on?("ON AIR · "+era().year):"STANDBY";
+  $("#onairText").textContent=txt; $("#onairText2").textContent=txt;
+}
+function play(){
+  ensureCtx(); if(!audio){ loadTrack(true); return; }
+  audio.play().then(()=>{
+    playing=true; document.body.classList.add("playing");
+    setOnAir(true); syncTransport();
+    applyEq(); cracklePop(); renderTracks();
+  }).catch(()=>{
+    playing=false; document.body.classList.remove("playing");
+    setOnAir(false); syncTransport();
+    updateStatus("Lagu sudah siap di browser — tekan <b>Putar</b> sekali lagi untuk mulai (aturan autoplay browser).");
+  });
+}
+function pause(){ stopPlayback(); }
+function togglePlay(){ if(!track())return; playing?pause():(audio&&audio.src?play():loadTrack(true)); }
+function step(d,auto){
+  if(!tracks().length)return;
+  trackIdx=(trackIdx+d+tracks().length)%tracks().length;
+  loadTrack(auto||playing);
+}
+function setVolume(){
+  const v=vol();
+  if(audio) audio.volume=eqActive()?1:v;
+  if(graph) graph.master.gain.value=v;
+  applyEq();
+}
+function onTime(){ /* radio: tanpa seek bar dan tanpa judul di play bar */ }
+setInterval(()=>{
+  if(!audio||!playing)return;
+  const w=era().eq.wobble;
+  audio.playbackRate=1+(w?Math.sin(Date.now()/620)*w+(Math.random()-.5)*w:0);
+},180);
+
+/* ---------- ganti era ---------- */
+function setEra(i){
+  if(i===eraIdx&&audio)return;
+  const wasPlaying=playing;
+  eraIdx=i; trackIdx=0;
+  renderEra();
+  tuningStatic();
+  if(tracks().length){ loadTrack(wasPlaying); }
+  else { stopPlayback(); updateStatus(); }
+  applyEq();
+}
+
+/* ---------- kontrol ---------- */
+$("#playBtn").onclick=()=>{ if(track()&&!playing)togglePlay(); };
+$("#pauseBtn").onclick=()=>{ if(playing)pause(); };
+$("#prevBtn").onclick=()=>step(-1);
+$("#nextBtn").onclick=()=>step(1);
+$("#volume").oninput=setVolume;
+$("#eqBtn").onclick=e=>{
+  eqWanted=!eqWanted;
+  
+  e.currentTarget.setAttribute("aria-pressed",eqWanted);
+  mode=null;
+  loadTrack(playing,audio?audio.currentTime:0);
+};
+$("#noiseBtn").onclick=e=>{
+  noiseOn=!noiseOn;
+  
+  e.currentTarget.setAttribute("aria-pressed",noiseOn);
+  applyEq(); if(noiseOn)cracklePop();
+};
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.code==="Space"&&!document.body.classList.contains("studio")){e.preventDefault();togglePlay();}
+  if(e.key==="ArrowRight")step(1);
+  if(e.key==="ArrowLeft")step(-1);
+  if(e.key>="1"&&e.key<="4")setEra(+e.key-1);
+});
+
+/* ---------- tambah lagu Suno/Treblo (admin) ---------- */
+$("#addForm").onsubmit=async e=>{
+  e.preventDefault();
+  const raw=$("#addUrl").value.trim(), title=$("#addTitle").value.trim();
+  const uuid=raw.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  const trebloSong=raw.match(/treblo\.com\/song\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+  let url=null;
+  if(trebloSong){
+    $("#addMsg").textContent="Mengurai link Treblo, mencari URL audio CDN-nya…";
+    url=await resolveTrebloSong("https://treblo.com/song/"+trebloSong[1].toLowerCase());
+    if(!url){
+      $("#addMsg").textContent="Link Treblo belum bisa diurai otomatis (halaman/proxy tidak terjangkau). Buka lagunya di Treblo, tekan F12 → Network → filter Media, putar lagunya, salin URL cdn.treblo.com/generations3/audio_…ogg-nya, lalu tempel URL itu di sini.";
+      return;
+    }
+  }
+  else if(/^https?:\/\/.+\.(mp3|m4a|mp4|wav|ogg)(\?|$)/i.test(raw)) url=raw;
+  else if(uuid) url=AUDIO(uuid[0].toLowerCase());
+  if(!url){
+    $("#addMsg").textContent=/suno\.com\/s\//.test(raw)
+      ?"Link pendek suno.com/s/… belum bisa diurai di browser. Buka lagunya di Suno, salin link suno.com/song/…-nya."
+      :"Tidak ketemu UUID lagu di link itu. Pakai link suno.com/song/…, treblo.com/song/…, atau URL audio langsung.";
+    return;
+  }
+  const source=sourceOf(url);
+  const item={title:title||("Lagu "+source+" "+(uuid?uuid[0].slice(0,6):"baru")),artist:source,url};
+  playlist[era().id].push(item);
+  savePlaylist();
+  $("#addUrl").value=""; $("#addTitle").value="";
+  $("#addMsg").textContent="Masuk playlist "+era().name+" ("+era().year+"): "+item.title;
+  trackIdx=tracks().length-1;
+  renderTracks(); loadTrack(true);
+};
+
+
+/* ---------- mode admin ---------- */
+const DEFAULT_PIN="1938";
+async function sha256(s){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rlm:"+s));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function pinOk(pin){
+  const stored=localStorage.getItem("rlm-pin-hash");
+  if(!stored)return pin===DEFAULT_PIN;
+  return (await sha256(pin))===stored;
+}
+function studioUnlocked(){
+  try{ return sessionStorage.getItem("rlm-studio")==="1"; }catch(e){ return false; }
+}
+function setAdmin(on){
+  document.body.classList.toggle("admin",on);
+  document.body.classList.toggle("studio",on);
+  $("#adminBtn").textContent=on?"← Kembali ke Radio":"Studio · Playlist & Lirik";
+  if(on){ try{ sessionStorage.setItem("rlm-studio","1"); }catch(e){} }
+  const want=on?"#studio":"";
+  if(location.hash!==want){
+    if(on) location.hash="#studio";
+    else history.pushState(null,"",location.pathname+location.search);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderTracks(); updateStatus(); updateStudioBar();
+}
+function openStudioGate(){
+  if(studioUnlocked()){ setAdmin(true); return; }
+  $("#pinErr").textContent=""; $("#pinInput").value="";
+  $("#pinModal").classList.add("open");
+  setTimeout(()=>$("#pinInput").focus(),60);
+}
+$("#adminBtn").onclick=()=>{
+  if(document.body.classList.contains("studio")){ setAdmin(false); return; }
+  openStudioGate();
+};
+$("#backRadioBtn").onclick=()=>setAdmin(false);
+$("#studioPlayBtn").onclick=()=>togglePlay();
+$("#lockStudioBtn").onclick=()=>{
+  try{ sessionStorage.removeItem("rlm-studio"); }catch(e){}
+  setAdmin(false);
+};
+window.addEventListener("hashchange",()=>{
+  const inStudio=document.body.classList.contains("studio");
+  if(location.hash==="#studio"&&!inStudio) openStudioGate();
+  else if(location.hash!=="#studio"&&inStudio) setAdmin(false);
+});
+function closePinGate(){
+  $("#pinModal").classList.remove("open");
+  if(location.hash==="#studio"&&!document.body.classList.contains("studio"))
+    history.pushState(null,"",location.pathname+location.search);
+}
+$("#pinCancel").onclick=closePinGate;
+$("#pinModal").addEventListener("click",e=>{ if(e.target.id==="pinModal")closePinGate(); });
+async function tryPin(){
+  if(await pinOk($("#pinInput").value.trim())){
+    $("#pinModal").classList.remove("open"); setAdmin(true);
+  }else{
+    $("#pinErr").textContent="PIN salah. Coba lagi.";
+    $("#pinInput").select();
+  }
+}
+$("#pinOk").onclick=tryPin;
+$("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter")tryPin(); });
+$("#pinForm").onsubmit=async e=>{
+  e.preventDefault();
+  const pin=$("#newPin").value.trim();
+  if(!/^\d{4,}$/.test(pin)){ $("#pinMsg").textContent="PIN baru minimal 4 angka."; return; }
+  localStorage.setItem("rlm-pin-hash",await sha256(pin));
+  $("#newPin").value="";
+  $("#pinMsg").textContent="PIN admin diganti. Ingat baik-baik, PIN tersimpan hanya di browser ini.";
+};
+$("#exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:"radio-lintas-masa",playlist},null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="radio-lintas-masa-playlist.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    const src=data.playlist||data;
+    for(const k in playlist) if(Array.isArray(src[k]))
+      playlist[k]=src[k].filter(x=>x&&x.url).map(x=>({title:String(x.title||"Tanpa judul"),artist:String(x.artist||sourceOf(x.url)),url:String(x.url)}));
+    savePlaylist(); trackIdx=0; stopPlayback(); renderTracks(); renderNow(); updateStatus("Playlist berhasil diimpor.");
+  }catch(err){ updateStatus("Impor gagal: file bukan JSON playlist yang valid."); }
+  e.target.value="";
+};
+$("#clearBtn").onclick=()=>{
+  if(!tracks().length)return;
+  if(!confirm("Kosongkan playlist "+era().name+" ("+era().year+")?"))return;
+  playlist[era().id]=[]; savePlaylist(); trackIdx=0;
+  stopPlayback(); renderTracks(); renderNow(); updateStatus();
+};
+
+
+/* ---------- generator lirik lintas masa (admin) ----------
+   Lirik mengikuti era yang sedang aktif: diksi, genre, instrumen, tempo.
+   Mesin: Gemini (gemini-helium) bila API key diisi, selain itu draf lokal
+   tanpa key. Style prompt selalu ≤500 karakter + blok Writing Style
+   verbatim (di luar hitungan), kecuali instrumental.
+   Efek radio tidak diminta ke Suno — kresek/EQ ditambah pemutar ini. */
+const WRITING_STYLE_BLOCK = [
+  "Writing Style:",
+  "Focus on emotional conflict, dialogue between characters, or real action.",
+  "- AVOID the use of AI distinctive clichéd objects (such as neon lights, shadows, echoes, statics, blue cups, kitchen sinks, coats, dusty shelves, coffee stains, shattered glass).",
+  "Do not use excessive metaphors or forced rhymes (avoid AABB rhyming patterns)."
+].join("\n");
+
+const LYRIC_PROFILES = {
+  tabung: {
+    production: "mono-compatible arrangement, centered vocal, period 1938 recording character, clean master without added crackle or hiss",
+    diction: "Bahasa Indonesia puitis zaman dulu yang tetap mudah dinyanyikan: sapaan halus, kata seperti 'kiranya', 'bilamana', 'nun jauh', tanpa ejaan lama yang menyulitkan pelafalan (jangan pakai tj/dj/oe).",
+    world: "Dunia 1938: surat, kereta, pelabuhan, kapal, stasiun, pasar, radio tabung, lampu minyak, telegram. Anakronisme dilarang: tidak ada ponsel, internet, kaset, televisi, motor modern.",
+    genres: [
+      {name:"Keroncong orkestra", bpm:76, style:"Indonesian keroncong orchestra, interlocking ukulele cak-cuk rhythm, pizzicato cello, flute and violin lines, gentle piano, upright bass"},
+      {name:"Langgam Melayu", bpm:72, style:"Malay langgam ballad, accordion and violin lead, soft rhythm guitar, hand percussion, swaying gentle groove"},
+      {name:"Swing big band lembut", bpm:96, style:"soft 1930s swing big band, muted trumpet, clarinet, brushed drums, walking upright bass, piano comping"},
+      {name:"Waltz salon", bpm:84, style:"salon waltz in 3/4, piano, violin ensemble, cello, light flute, graceful swaying rhythm"}
+    ],
+    themes: [
+      "penjaga stasiun kecil menunggu kereta terakhir yang membawa kabar dari kota",
+      "surat yang ditulis ulang tiga kali sebelum berani dikirimkan",
+      "janji bertemu di pelabuhan saat kapal berikutnya sandar",
+      "anak rantau menabung receh demi pulang sebelum musim hujan",
+      "penyiar radio membacakan permintaan lagu dari pendengar yang tak pernah menyebut nama",
+      "tukang jahit menyelesaikan pesanan sambil menunggu pemakainya pulang"
+    ],
+    verseA: [
+      "Kereta terakhir berhenti sebentar di stasiun kecil",
+      "Kubawa kabar yang kutulis semalam, masih terlipat rapi",
+      "Kau bilang tunggu di bangku kayu dekat pintu keluar",
+      "Sampai peluit berbunyi, kursimu tetap kosong"
+    ],
+    verseB: [
+      "Petugas menyapu peron, lampu minyak mulai redup",
+      "Kubaca lagi suratku, ada kalimat yang harus kuubah",
+      "Bukan marah yang kubawa pulang malam ini",
+      "Hanya janji baru: minggu depan kucoba lagi"
+    ]
+  },
+  transistor: {
+    production: "warm 1968 pop production, centered vocal, gentle tape saturation, clean master without added hiss",
+    diction: "Bahasa Indonesia sederhana dan langsung ala lagu pop 1960-an: kalimat pendek, sapaan akrab, sedikit kata lama seperlunya, tanpa bahasa gaul masa kini.",
+    world: "Dunia 1968: radio transistor, surat, sepeda, bioskop, bus kota, beranda, warung kopi, piringan hitam. Anakronisme dilarang: tidak ada ponsel, internet, kaset walkman, streaming.",
+    genres: [
+      {name:"Pop orkestra 60-an", bpm:96, style:"1960s Indonesian orchestral pop, tremolo electric guitar, Farfisa organ, melodic bass, tambourine, string section, soft backing harmonies"},
+      {name:"Bossa nova", bpm:88, style:"bossa nova, nylon-string guitar, brushed drum kit, flute, upright bass, soft shaker"},
+      {name:"Soul ringan 60-an", bpm:104, style:"light 1960s soul, Hammond organ, gentle horn stabs, tambourine, melodic bassline, handclaps"},
+      {name:"Folk akustik", bpm:92, style:"1960s acoustic folk, fingerpicked guitar, harmonica, upright bass, soft brushes, close harmonies"}
+    ],
+    themes: [
+      "dua orang bergantian memilih lagu di radio transistor di beranda sore",
+      "surat dari kota sebelah tiba terlambat, isinya sudah berubah",
+      "pengamen bus kota menabung untuk membeli gitar sendiri",
+      "teman lama bertemu lagi di antrean bioskop dan pura-pura biasa saja",
+      "menyalakan radio tiap sore sambil menunggu anak pulang dari merantau",
+      "sepeda dipinjam untuk mengantar kabar baik ke kampung sebelah"
+    ],
+    verseA: [
+      "Radio kecil di beranda, suaranya naik turun",
+      "Kau putar kenopnya pelan, mencari lagu kesukaan kita",
+      "Sore itu kau bilang, jangan pergi jauh-jauh",
+      "Aku tertawa saja, padahal besok harus berangkat"
+    ],
+    verseB: [
+      "Suratmu datang terlambat, kubaca di bus kota",
+      "Kau sudah pindah rumah, alamatnya baru kutahu",
+      "Kutulis balasan di kertas yang sama",
+      "Semoga kali ini sampai sebelum kau pergi lagi"
+    ]
+  },
+  kaset: {
+    production: "wide 1987 stereo mix, polished cassette-era production, clean master without added tape hiss",
+    diction: "Bahasa Indonesia pop 1980-an: lugas, sedikit gaya anak muda zamannya, gambaran kota dan perjalanan, tanpa istilah internet atau bahasa gaul masa kini.",
+    world: "Dunia 1987: kaset, walkman, boombox, telepon umum, bus malam, garasi band, majalah, bioskop. Anakronisme dilarang: tidak ada ponsel, internet, streaming, media sosial.",
+    genres: [
+      {name:"City pop", bpm:104, style:"1980s city pop, DX7 electric piano, chorus guitar, slap bass, gated-reverb drums, saxophone fills"},
+      {name:"Synth-pop", bpm:116, style:"1980s synth-pop, analog synth arpeggio, drum machine, synth bass, layered pads, bright chorus hook"},
+      {name:"Pop rock 80-an", bpm:122, style:"1980s pop rock, chorus electric guitar, big snare, synth pads, driving bass, anthemic chorus"},
+      {name:"Slow rock ballad", bpm:72, style:"1980s slow rock ballad, clean arpeggiated guitar, power-ballad drums, synth strings, expressive guitar solo in bridge"}
+    ],
+    themes: [
+      "mengembalikan kaset pinjaman yang di dalamnya terselip catatan kecil",
+      "gaji pertama dipakai mentraktir orang rumah",
+      "merekam lagu favorit dari radio dan selalu telat menekan tombol rekam",
+      "naik bus malam antar kota dengan walkman dan bekal dari rumah",
+      "band kampung berlatih di garasi untuk pentas perpisahan sekolah",
+      "menunggu telepon umum kosong untuk menelepon rumah"
+    ],
+    verseA: [
+      "Kukembalikan kasetmu sore itu di depan gerbang",
+      "Di dalamnya ada catatan kecil tulisan tanganmu",
+      "Katamu lagu ketiga, dengarkan baik-baik",
+      "Aku memutarnya semalaman sampai pita itu kusut"
+    ],
+    verseB: [
+      "Seminggu kemudian kau pindah ke kota lain",
+      "Kuputar lagi lagu ketiga di bus malam",
+      "Baru kupaham maksud catatan kecil itu",
+      "Kau pamit lewat lagu, bukan lewat kata"
+    ]
+  },
+  digital: {
+    production: "clean modern hi-res production, intimate close vocal, wide stereo, deep but controlled low end",
+    diction: "Bahasa Indonesia masa kini yang natural dan spesifik: detail keseharian sekarang, dialog singkat, tanpa memaksakan bahasa gaul.",
+    world: "Dunia 2026: ponsel, pesan suara, video call, ojek online, grup chat keluarga, kerja jarak jauh, kota yang berubah cepat.",
+    genres: [
+      {name:"Pop Indonesia modern", bpm:96, style:"modern Indonesian pop, intimate vocal, warm piano, clean electric guitar, soft electronic drums, sub bass"},
+      {name:"Indie folk elektronik", bpm:92, style:"indie folk electronica, fingerpicked acoustic guitar, soft synth textures, brushed electronic percussion, airy harmonies"},
+      {name:"R&B pop", bpm:88, style:"smooth R&B pop, Rhodes piano, muted guitar, deep sub bass, crisp hi-hats, layered backing vocals"},
+      {name:"Dangdut koplo modern", bpm:124, style:"modern dangdut koplo, kendang groove, bright synth lead, punchy electronic drums, melodic bass, festive chorus"}
+    ],
+    themes: [
+      "pesan suara terakhir sebelum seseorang pindah kota untuk kerja",
+      "orang tua belajar video call supaya bisa melihat cucu tiap Minggu",
+      "dua orang bertemu lagi setelah bertahun-tahun hanya saling melihat story",
+      "pengemudi ojek online mengantar makanan ke alamat rumah lamanya sendiri",
+      "grup chat keluarga yang sepi, lalu satu foto lama membuat semua kembali bicara",
+      "menabung pelan-pelan untuk membuka warung kecil di gang rumah"
+    ],
+    verseA: [
+      "Pesan suaramu kudengar lagi di kereta pulang",
+      "Kau bilang kota baru itu dingin, tapi kerjanya baik",
+      "Kubalas dengan foto warung langganan kita",
+      "Kau tertawa, lalu diam cukup lama"
+    ],
+    verseB: [
+      "Minggu ini kau video call dari dapur kosmu",
+      "Kau masak menu yang dulu selalu gagal",
+      "Kita bicara soal pulang, soal harga tiket",
+      "Kali ini tanggalnya benar-benar kau lingkari"
+    ]
+  }
+};
+
+const MOOD_EN = {"Rindu":"longing","Romantis":"romantic","Sendu":"melancholic","Bahagia":"joyful","Semangat":"uplifting","Jenaka":"playful","Perenungan / pulang":"reflective, homecoming"};
+const MOOD_KEY = {"Rindu":"A minor","Romantis":"C major","Sendu":"D minor","Bahagia":"G major","Semangat":"D major","Jenaka":"F major","Perenungan / pulang":"E minor"};
+const MOOD_CHORUS = {
+  "Rindu": t=>["Kalau rindu ini punya alamat,","sudah lama kukirim pulang padamu.",t+",","namamu yang kupanggil tiap lagu ini berputar."],
+  "Romantis": t=>["Pegang tanganku, jangan buru-buru pulang,","malam ini biar waktu yang menunggu.",t+",","di dekatmu hal biasa jadi perayaan kecil."],
+  "Sendu": t=>["Biarlah lagu ini yang bicara,","aku sudah kehabisan cara menjelaskan.",t+",","yang tersisa hanya berani mengingatmu baik-baik."],
+  "Bahagia": t=>["Tertawalah, hari ini milik kita,","langit pun seperti ikut bernyanyi.",t+",","semua yang kemarin berat, hari ini ringan."],
+  "Semangat": t=>["Angkat kepalamu, jalan masih panjang,","kita mulai lagi dari langkah pertama.",t+",","tidak ada yang sia-sia kalau kita berani mencoba."],
+  "Jenaka": t=>["Kau datang membawa cerita aneh lagi,","aku tertawa sebelum kau selesai bicara.",t+",","hidup memang lucu kalau dijalani berdua."],
+  "Perenungan / pulang": t=>["Sejauh apa pun kaki ini melangkah,","ada pintu yang selalu menunggu dibuka.",t+",","pulang bukan kalah, pulang adalah berani kembali."]
+};
+
+const lgProfile = () => LYRIC_PROFILES[era().id];
+const lgGenreObj = () => {
+  const p = lgProfile();
+  return p.genres.find(g => g.name === $("#lgGenre").value) || p.genres[0];
+};
+
+function updateLyricEra(){
+  const badge = $("#lgEraBadge"), sel = $("#lgGenre");
+  if(!badge || !sel) return;
+  badge.textContent = (era().year + " · " + era().name).toUpperCase();
+  const prev = sel.value;
+  sel.innerHTML = lgProfile().genres.map(g =>
+    '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + " · " + g.bpm + " BPM</option>").join("");
+  if([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  $("#lgTheme").placeholder = "Ceritakan lagunya: siapa, di mana, apa yang terjadi, apa yang berubah di akhir… Contoh era ini: " + lgProfile().themes[0];
+}
+
+function lgVocalEn(){
+  const lang = $("#lgLang").value === "en" ? "English" : "Indonesian";
+  switch($("#lgVocal").value){
+    case "wanita": return "expressive female lead vocal, clear " + lang + " diction";
+    case "duet": return "male and female duet, alternating lead vocals, harmonized duet chorus, clear " + lang + " diction";
+    case "instrumental": return "instrumental, no vocals, singable lead melody";
+    default: return "warm male lead vocal, clear " + lang + " diction";
+  }
+}
+
+function buildStylePrompt(){
+  const g = lgGenreObj(), mood = $("#lgMood").value;
+  let s = g.style + ", " + lgVocalEn() + ", " + g.bpm + " BPM, key of " + MOOD_KEY[mood] +
+          ", " + MOOD_EN[mood] + " mood, " + lgProfile().production;
+  if(s.length > 500) s = s.slice(0, 500).replace(/,[^,]*$/, "");
+  return s;
+}
+
+function fullStyleText(musical){
+  musical = (musical || "").trim();
+  if($("#lgVocal").value === "instrumental") return musical;
+  if(musical.includes("Writing Style:")) return musical;
+  return musical + "\n\n" + WRITING_STYLE_BLOCK;
+}
+
+function lgTitleFromTheme(theme){
+  const words = theme.replace(/[^\p{L}\p{N}\s-]/gu, "").split(/\s+/).filter(Boolean).slice(0, 4);
+  if(!words.length) return "Lagu " + era().name;
+  return words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+/* Draf lokal tanpa API key: kerangka era + hook judul. Jujur dilabeli
+   draf — untuk lirik penuh sesuai tema, pakai Gemini. */
+function localLyricDraft(title, theme){
+  const p = lgProfile(), mood = $("#lgMood").value, vocal = $("#lgVocal").value;
+  const g = lgGenreObj();
+  if(vocal === "instrumental"){
+    return {
+      title, meaning: "Instrumental " + g.name + " era " + era().year + " — tema: " + theme,
+      lyrics: [
+        "[Intro: " + g.style.split(",").slice(1, 3).join(",").trim() + ", tema utama masuk pelan]",
+        "", "[Main Theme: melodi utama penuh, " + g.bpm + " BPM]",
+        "", "[Variation: tema diulang dengan ornamen dan dinamika naik]",
+        "", "[Bridge: tekstur menipis, satu instrumen solo menjawab tema]",
+        "", "[Final Theme: semua instrumen, klimaks hangat]",
+        "", "[Outro: tema terakhir melambat, berakhir lembut]"
+      ].join("\n")
+    };
+  }
+  const tag = (name, who) => "[" + name + (vocal === "duet" ? " - " + who : "") + "]";
+  const chorus = MOOD_CHORUS[mood](title);
+  const lines = [
+    tag("Verse 1", "MALE"), ...p.verseA, "",
+    tag("Pre-Chorus", "BOTH"),
+    "Ada yang ingin kusampaikan sebelum lagu ini selesai,",
+    "dengarkan sebentar saja, ini bagian pentingnya.", "",
+    tag("Chorus", "BOTH"), ...chorus, "",
+    tag("Verse 2", "FEMALE"), ...p.verseB, "",
+    tag("Bridge", "MALE"),
+    "Kalau cerita ini harus punya satu kalimat,",
+    theme.charAt(0).toLowerCase() + theme.slice(1) + ".",
+    tag("Bridge", "FEMALE"),
+    "Dan kalau harus ada yang berubah di akhir,",
+    "biarlah kita yang berani memulainya.", "",
+    tag("Final Chorus", "BOTH"), ...chorus, "",
+    tag("Outro", "BOTH"), title + "…", title + "."
+  ];
+  return {
+    title,
+    meaning: "Draf lokal era " + era().year + " (" + g.name + ", " + mood.toLowerCase() + "). Tema: " + theme +
+             " — poles baris-barisnya, atau isi Gemini API key untuk lirik AI yang mengikuti ceritamu penuh.",
+    lyrics: lines.join("\n")
+  };
+}
+
+function lgPrompt(title, theme){
+  const p = lgProfile(), g = lgGenreObj(), mood = $("#lgMood").value;
+  const vocal = $("#lgVocal").value, lang = $("#lgLang").value;
+  const vocalText = {pria:"vokal pria", wanita:"vokal wanita",
+    duet:"duet pria dan wanita — beri label MALE, FEMALE, atau BOTH di dalam setiap tag bagian, mis. [Verse 1 - MALE], [Chorus - BOTH]",
+    instrumental:"instrumental tanpa vokal — lyrics berisi struktur aransemen bertag, bukan lirik nyanyian"}[vocal];
+  const system = [
+    "Kamu penulis lagu profesional untuk Radio Lintas Masa, radio yang memutar lagu dari empat era: 1938, 1968, 1987, 2026.",
+    "Tulis lagu yang benar-benar terasa berasal dari era yang diminta, bukan lagu modern yang ditempeli label tahun.",
+    "Aturan wajib:",
+    "- Cerita bergerak: verse 1 membuka situasi konkret, verse 2 memajukan keadaan, bridge mengubah sudut pandang atau taruhan, chorus berpusat pada frasa judul.",
+    "- Tunjukkan lewat detail konkret, dialog, atau aksi nyata. Hemat kata abstrak soal hati/jiwa/rindu; buang baris yang hanya mengulang perasaan baris sebelumnya.",
+    "- Prosodi enak dinyanyikan: jumlah suku kata baris sejajar berdekatan, akhir baris mendarat di vokal terbuka bila perlu ruang melodi.",
+    "- Variasi skema rima, jangan paksa rima dengan membengkokkan kata, hindari kuplet AABB beruntun sepanjang lagu.",
+    "- JANGAN menyebut nama orang atau nama tempat karangan di dalam lirik, kecuali nama itu memang tertulis di judul atau tema dari pengguna. Pakai kata ganti dan sapaan.",
+    "- Hindari objek klise khas AI: neon lights, shadows, echoes, statics, blue cups, kitchen sinks, coats, dusty shelves, coffee stains, shattered glass.",
+    "- Lirik 28–40 baris nyanyian, baris tidak terlalu panjang. Tag bagian dalam kurung siku: [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Final Chorus], [Outro].",
+    "- Style prompt dalam Bahasa Inggris, MAKSIMAL 500 karakter: genre, karakter vokal, tempo BPM persis, kunci, instrumentasi khas era, groove, produksi. JANGAN masukkan blok Writing Style, JANGAN minta kresek/desis/noise radio — efek itu ditambahkan pemutar radio.",
+    "- Jawab HANYA JSON valid: {\"title\":\"...\",\"lyrics\":\"...\",\"style\":\"...\",\"meaning\":\"satu-dua kalimat makna lagu dalam Bahasa Indonesia\"}"
+  ].join("\n");
+  const user = [
+    "Era: " + era().full + " (" + era().name + ")",
+    "Genre: " + g.name + ", tempo " + g.bpm + " BPM, kunci " + MOOD_KEY[mood],
+    "Instrumentasi acuan: " + g.style,
+    "Produksi acuan: " + p.production,
+    "Diksi: " + p.diction,
+    "Dunia era: " + p.world,
+    "Suasana: " + mood,
+    "Vokal: " + vocalText,
+    "Bahasa lirik: " + (lang === "en" ? "Inggris (diksi dan dunia tetap khas era di atas)" : "Indonesia"),
+    title ? "Judul wajib dipakai persis: " + title : "Judul: buatkan judul yang kuat dari temanya, dan jadikan frasa judul itu hook chorus.",
+    "Tema / cerita: " + theme
+  ].join("\n");
+  return {system, user};
+}
+
+async function geminiLyric(title, theme, key){
+  const prompts = lgPrompt(title, theme);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 90000);
+  try{
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent?key=" + encodeURIComponent(key),
+      {method:"POST", headers:{"Content-Type":"application/json"}, signal:ctrl.signal,
+       body: JSON.stringify({
+         contents:[{parts:[{text:prompts.user}]}],
+         systemInstruction:{parts:[{text:prompts.system}]},
+         generationConfig:{responseMimeType:"application/json", maxOutputTokens:8192,
+                           thinkingConfig:{thinkingLevel:"MEDIUM"}}
+       })});
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
+    const parts = (data.candidates && data.candidates[0] &&
+                   data.candidates[0].content && data.candidates[0].content.parts) || [];
+    const text = parts.filter(x => !x.thought).map(x => x.text || "").join("");
+    if(!text) throw new Error("respons Gemini kosong");
+    const clean = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    let obj;
+    try{ obj = JSON.parse(clean); }
+    catch(e){
+      const m = clean.match(/\{[\s\S]*\}/);
+      if(!m) throw new Error("hasil Gemini bukan JSON yang bisa dibaca");
+      obj = JSON.parse(m[0]);
+    }
+    if(!obj.lyrics) throw new Error("hasil Gemini tanpa lirik");
+    return obj;
+  } finally { clearTimeout(timer); }
+}
+
+function lgCleanStyle(style){
+  let s = String(style || "").split(/Writing Style:/i)[0].trim();
+  if(!s) s = buildStylePrompt();
+  if(s.length > 500) s = s.slice(0, 500).replace(/[\s,;]+[^,;]*$/, "").trim();
+  return s;
+}
+
+function lgShowResult(result, theme){
+  $("#lgOutTitle").textContent = result.title;
+  $("#lgMeaning").textContent = result.meaning || "";
+  $("#lgLyrics").value = result.lyrics;
+  $("#lgStyle").value = fullStyleText(result.style);
+  $("#lgOut").classList.add("show");
+  lgUpdateCount();
+  lgSaveHistory(result, theme);
+}
+
+function lgUpdateCount(){
+  const v = $("#lgStyle").value;
+  const musical = v.split(/\n\s*\nWriting Style:/)[0].trim();
+  const el = $("#lgStyleCount");
+  el.textContent = "Style musik: " + musical.length + "/500 karakter" +
+    (v.includes("Writing Style:") ? " + blok Writing Style (di luar hitungan)" : "");
+  el.classList.toggle("over", musical.length > 500);
+}
+$("#lgStyle").addEventListener("input", lgUpdateCount);
+
+function lgHistory(){
+  try{ return JSON.parse(localStorage.getItem("rlm-lyric-history") || "[]"); }catch(e){ return []; }
+}
+function lgSaveHistory(result, theme){
+  const list = lgHistory();
+  list.unshift({ts:Date.now(), era:era().id, year:era().year, title:result.title,
+                lyrics:result.lyrics, style:result.style, meaning:result.meaning || "",
+                theme:theme || "", genre:$("#lgGenre").value});
+  try{ localStorage.setItem("rlm-lyric-history", JSON.stringify(list.slice(0, 20))); }catch(e){}
+  lgRenderHistory();
+}
+function lgRenderHistory(){
+  const list = lgHistory(), sel = $("#lgHistory");
+  sel.innerHTML = list.length
+    ? list.map((h, i) => '<option value="' + i + '">' + escapeHtml(h.year + " · " + h.title) + "</option>").join("")
+    : '<option value="">— belum ada riwayat —</option>';
+}
+
+$("#lgRandom").onclick = () => {
+  const themes = lgProfile().themes;
+  let next = themes[Math.floor(Math.random() * themes.length)];
+  if(next === $("#lgTheme").value.trim() && themes.length > 1)
+    next = themes[(themes.indexOf(next) + 1) % themes.length];
+  $("#lgTheme").value = next;
+  $("#lgMsg").textContent = "Tema acak era " + era().year + " — edit sesukamu, lalu buat liriknya.";
+};
+
+$("#lgLoadHistory").onclick = () => {
+  const list = lgHistory(), i = $("#lgHistory").value;
+  if(i === "" || !list[+i]){ $("#lgMsg").textContent = "Belum ada riwayat untuk dimuat."; return; }
+  const h = list[+i];
+  const eraPos = ERAS.findIndex(e => e.id === h.era);
+  if(eraPos >= 0 && eraPos !== eraIdx) setEra(eraPos);
+  if(h.genre && [...$("#lgGenre").options].some(o => o.value === h.genre)) $("#lgGenre").value = h.genre;
+  $("#lgTitle").value = h.title; $("#lgTheme").value = h.theme || "";
+  $("#lgOutTitle").textContent = h.title;
+  $("#lgMeaning").textContent = h.meaning || "";
+  $("#lgLyrics").value = h.lyrics;
+  $("#lgStyle").value = fullStyleText(h.style);
+  $("#lgOut").classList.add("show");
+  lgUpdateCount();
+  $("#lgMsg").textContent = "Riwayat dimuat: " + h.title + " (" + h.year + ").";
+};
+
+$("#lgGenerate").onclick = async () => {
+  const btn = $("#lgGenerate"), msg = $("#lgMsg");
+  let theme = $("#lgTheme").value.trim();
+  if(!theme){
+    theme = lgProfile().themes[Math.floor(Math.random() * lgProfile().themes.length)];
+    $("#lgTheme").value = theme;
+  }
+  const givenTitle = $("#lgTitle").value.trim();
+  const title = givenTitle || lgTitleFromTheme(theme);
+  const key = $("#lgKey").value.trim();
+  btn.disabled = true;
+  const oldLabel = btn.textContent;
+  try{
+    if(key){
+      btn.textContent = "Menulis lirik " + era().year + "…";
+      msg.textContent = "Gemini (gemini-helium) sedang menulis untuk era " + era().year + "…";
+      try{
+        const obj = await geminiLyric(givenTitle, theme, key);
+        lgShowResult({title: givenTitle || String(obj.title || title).trim(),
+                      lyrics: String(obj.lyrics).trim(),
+                      style: lgCleanStyle(obj.style),
+                      meaning: String(obj.meaning || "").trim()}, theme);
+        msg.textContent = "Jadi — lirik AI era " + era().year + " (" + lgGenreObj().name + "). Salin lirik + style ke Suno/Treblo, lalu tempel link lagunya di form playlist di atas.";
+        return;
+      }catch(err){
+        const draft = localLyricDraft(title, theme);
+        draft.style = buildStylePrompt();
+        lgShowResult(draft, theme);
+        msg.textContent = "Gemini gagal (" + (err.name === "AbortError" ? "timeout 90 detik" : err.message) +
+          ") — kubuatkan draf lokal era " + era().year + " supaya tidak berhenti di tengah jalan. Cek API key / kuota, lalu coba lagi untuk versi AI.";
+        return;
+      }
+    }
+    const draft = localLyricDraft(title, theme);
+    draft.style = buildStylePrompt();
+    lgShowResult(draft, theme);
+    msg.textContent = "Draf lokal era " + era().year + " jadi (tanpa API key). Isi Gemini API key di atas untuk lirik AI yang mengikuti ceritamu penuh.";
+  } finally {
+    btn.disabled = false; btn.textContent = oldLabel;
+  }
+};
+
+async function lgCopy(text, label){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  $("#lgCopyMsg").textContent = label + " tersalin — tempel ke Suno/Treblo.";
+}
+$("#lgCopyLyrics").onclick = () => lgCopy($("#lgLyrics").value, "Lirik");
+$("#lgCopyStyle").onclick = () => lgCopy($("#lgStyle").value, "Style prompt");
+$("#lgCopyAll").onclick = () => lgCopy(
+  $("#lgOutTitle").textContent + "\n\n[Lyrics]\n" + $("#lgLyrics").value +
+  "\n\n[Style]\n" + $("#lgStyle").value, "Judul + lirik + style");
+$("#lgDownload").onclick = () => {
+  const text = $("#lgOutTitle").textContent + "\nEra: " + era().full + " · " + lgGenreObj().name +
+    "\n\n[Lyrics]\n" + $("#lgLyrics").value + "\n\n[Style]\n" + $("#lgStyle").value +
+    ($("#lgMeaning").textContent ? "\n\nMakna: " + $("#lgMeaning").textContent : "") + "\n";
+  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = $("#lgOutTitle").textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + era().year + ".txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+$("#lgUseTitle").onclick = () => {
+  $("#addTitle").value = $("#lgOutTitle").textContent;
+  $("#addUrl").focus();
+  $("#addForm").scrollIntoView({behavior:"smooth", block:"center"});
+  $("#addMsg").textContent = "Judul terisi dari generator — tinggal tempel link Suno/Treblo lagunya, masuk playlist " + era().name + " (" + era().year + ").";
+};
+
+/* API key hanya di browser ini */
+try{ $("#lgKey").value = localStorage.getItem("rlm-gemini-key") || ""; }catch(e){}
+$("#lgKey").addEventListener("change", e => {
+  try{
+    const v = e.target.value.trim();
+    if(v) localStorage.setItem("rlm-gemini-key", v);
+    else localStorage.removeItem("rlm-gemini-key");
+  }catch(err){}
+});
+lgRenderHistory();
+
+
+renderEra();
+if(location.hash==="#studio") openStudioGate();
+</script>
+</body>
+</html>

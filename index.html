@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radio Lintas Masa — Siaran dari Empat Era</title>
-<meta name="description" content="Pilih era radio: tabung 1938, transistor 1968, kaset 1987, atau digital 2026. Radio, meja, EQ, dan efek suaranya berubah mengikuti masa. Musik dari URL Suno &amp; Treblo.">
+<title>Radio Lintas Masa — Delapan Dekade, 1930–2000</title>
+<meta name="description" content="Pilih dekade 1930 sampai 2000: gramofon, radio tabung, transistor, boombox, mini compo, Discman, sampai iPod. Genre, EQ, noise, UI, dan visualizer berubah mengikuti masa. Semua lagu hasil create di TREBLO.">
 <style>
 :root{
   --ink:#f5ead9; --muted:#c9bda6; --panel:rgba(22,16,12,.78); --line:rgba(255,235,200,.16);
@@ -15,10 +15,10 @@
 html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
   background:#17100b;min-height:100vh;overflow-x:hidden;transition:background .9s}
-body[data-era="tabung"]{--accent:#ffb454;--accent2:#ff8a3d;--glow:rgba(255,170,80,.4);--grain:.55;--vig:.6;background:#17100b}
-body[data-era="transistor"]{--accent:#ffd166;--accent2:#2ec4b6;--glow:rgba(255,209,102,.35);--grain:.3;--vig:.35;background:#2e3a30}
-body[data-era="kaset"]{--accent:#ff5da2;--accent2:#37e0ff;--glow:rgba(255,93,162,.45);--grain:.22;--vig:.5;background:#100c1c}
-body[data-era="digital"]{--accent:#ff7a1a;--accent2:#ffb454;--glow:rgba(255,150,60,.35);--grain:0;--vig:.12;
+body[data-era="y1930"]{--accent:#ffb454;--accent2:#ff8a3d;--glow:rgba(255,170,80,.4);--grain:.55;--vig:.6;background:#17100b}
+body[data-era="y1960"]{--accent:#ffd166;--accent2:#2ec4b6;--glow:rgba(255,209,102,.35);--grain:.3;--vig:.35;background:#2e3a30}
+body[data-era="y1980"]{--accent:#ff5da2;--accent2:#37e0ff;--glow:rgba(255,93,162,.45);--grain:.22;--vig:.5;background:#100c1c}
+body[data-era="y2000"]{--accent:#ff7a1a;--accent2:#ffb454;--glow:rgba(255,150,60,.35);--grain:0;--vig:.12;
   --ink:#2b2620;--muted:#6b6257;--panel:rgba(255,255,255,.82);--line:rgba(60,45,30,.16);background:#c9d2d6}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1160px;margin:0 auto;padding:18px 16px 40px}
@@ -32,7 +32,7 @@ h1 .thin{font-weight:300;opacity:.75}
 @keyframes pulse{50%{opacity:.45}}
 
 /* timeline: segmented simple */
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 16px;
+.timeline{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:4px 0 16px;
   background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
 .era-btn{background:transparent;border:none;color:var(--muted);border-radius:999px;
   padding:9px 6px 8px;text-align:center;line-height:1.25;transition:background .25s,color .25s}
@@ -40,8 +40,9 @@ h1 .thin{font-weight:300;opacity:.75}
 .era-btn .yr{display:block;font-size:clamp(16px,2.6vw,20px);font-weight:800;letter-spacing:.5px}
 .era-btn .nm{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .era-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;box-shadow:0 4px 16px var(--glow)}
-body[data-era="digital"] .era-btn.active{color:#fff}
-@media(max-width:560px){.era-btn .nm{display:none}.era-btn{padding:10px 4px}}
+body[data-era="y2000"] .era-btn.active{color:#fff}
+.era-btn .nm{display:none}
+@media(max-width:640px){.timeline{grid-template-columns:repeat(4,1fr);border-radius:22px}.era-btn{padding:10px 4px}}
 
 /* scene: hanya radio + meja (foto realistis) */
 .scene{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);
@@ -52,10 +53,10 @@ body[data-era="digital"] .era-btn.active{color:#fff}
 .scene img.photo.show{opacity:1;animation:kenburns 26s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}
 .scene .grade{position:absolute;inset:0;pointer-events:none;transition:background .9s;mix-blend-mode:overlay}
-body[data-era="tabung"] .grade{background:radial-gradient(90% 90% at 50% 42%,rgba(255,176,92,.20),rgba(40,18,4,.55))}
-body[data-era="transistor"] .grade{background:linear-gradient(180deg,rgba(255,240,200,.10),rgba(30,60,50,.22))}
-body[data-era="kaset"] .grade{background:linear-gradient(100deg,rgba(255,60,160,.16),transparent 45%,rgba(40,200,255,.16))}
-body[data-era="digital"] .grade{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent)}
+body[data-era="y1930"] .grade{background:radial-gradient(90% 90% at 50% 42%,rgba(255,176,92,.20),rgba(40,18,4,.55))}
+body[data-era="y1960"] .grade{background:linear-gradient(180deg,rgba(255,240,200,.10),rgba(30,60,50,.22))}
+body[data-era="y1980"] .grade{background:linear-gradient(100deg,rgba(255,60,160,.16),transparent 45%,rgba(40,200,255,.16))}
+body[data-era="y2000"] .grade{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent)}
 .scene .vig{position:absolute;inset:0;pointer-events:none;transition:opacity .9s;opacity:var(--vig);
   background:radial-gradient(105% 105% at 50% 46%,transparent 55%,rgba(0,0,0,.75))}
 .scene .grain{position:absolute;inset:-60px;pointer-events:none;opacity:var(--grain);transition:opacity .9s;
@@ -64,7 +65,7 @@ body[data-era="digital"] .grade{background:linear-gradient(180deg,rgba(255,255,2
 @keyframes grainmove{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-18px)}75%{transform:translate(-12px,-8px)}100%{transform:translate(0,0)}}
 .scene .flicker{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(255,190,110,.16),transparent 70%);
   pointer-events:none;opacity:0}
-body[data-era="tabung"].playing .flicker{animation:flick 3.4s ease-in-out infinite}
+body[data-era="y1930"].playing .flicker{animation:flick 3.4s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.25}42%{opacity:.75}58%{opacity:.4}74%{opacity:.9}}
 .tuning-flash{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:overlay;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px)}
@@ -74,7 +75,7 @@ body[data-era="tabung"].playing .flicker{animation:flick 3.4s ease-in-out infini
   background:linear-gradient(135deg,rgba(10,6,4,.62),rgba(10,6,4,.34));border:1px solid rgba(255,255,255,.18);
   border-radius:16px;padding:12px 16px;backdrop-filter:blur(9px)}
 .caption .freq{font-size:11.5px;letter-spacing:2.6px;color:var(--accent);font-weight:700}
-.caption h2{margin:3px 0 3px;font-size:clamp(20px,3.4vw,29px);line-height:1.12}
+.caption h2{margin:3px 0 3px;font-size:clamp(18px,3vw,26px);line-height:1.15}
 .caption p{margin:0;color:rgba(255,244,226,.85);font-size:13px;line-height:1.5}
 .onair{position:absolute;right:16px;top:16px;color:#fff;background:rgba(10,6,4,.5);border:1px solid rgba(255,255,255,.2);
   padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:2px;backdrop-filter:blur(8px);
@@ -111,7 +112,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .tbtn.primary{width:54px;height:54px;font-size:20px;border:none;
   background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;
   box-shadow:0 8px 24px var(--glow)}
-body[data-era="digital"] .tbtn.primary{color:#fff}
+body[data-era="y2000"] .tbtn.primary{color:#fff}
 .tbtn:disabled{opacity:.38;cursor:default}
 .tbtn.loading{animation:tbtnPulse 1s ease-in-out infinite}
 @keyframes tbtnPulse{50%{opacity:.45}}
@@ -127,7 +128,7 @@ body[data-era="digital"] .tbtn.primary{color:#fff}
 .btn:hover{transform:translateY(-1px)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#241505;border:none;
   padding:12px 26px;font-size:16px;box-shadow:0 8px 24px var(--glow)}
-body[data-era="digital"] .btn.primary{color:#fff}
+body[data-era="y2000"] .btn.primary{color:#fff}
 .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .vol{display:flex;align-items:center;gap:9px;color:var(--muted);margin-left:auto}
 .vol svg{flex:none;opacity:.8}
@@ -241,55 +242,86 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;lin
 
 /* tombol & panel mengikuti material era (posisi/ukuran tetap) */
 .overlay-bar,.caption,.tbtn,.toggle{transition:background .6s,border-color .6s,color .6s,border-radius .6s,box-shadow .6s}
-body[data-era="tabung"] .overlay-bar{background:linear-gradient(160deg,rgba(52,30,13,.82),rgba(28,16,7,.72));border-color:rgba(201,141,75,.55);border-radius:14px}
-body[data-era="tabung"] .caption{background:linear-gradient(160deg,rgba(52,30,13,.78),rgba(28,16,7,.55));border-color:rgba(201,141,75,.5);border-radius:14px}
-body[data-era="tabung"] .caption h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:.4px}
-body[data-era="tabung"] .tbtn{background:radial-gradient(circle at 35% 30%,#5a3a1c,#2a180a 72%);border-color:rgba(217,168,78,.75);color:#f3dfae;box-shadow:inset 0 1px 2px rgba(255,220,160,.45),0 3px 8px rgba(0,0,0,.5)}
-body[data-era="tabung"] .tbtn.primary{background:radial-gradient(circle at 35% 30%,#f0c877,#b07f2e 75%);color:#2a1806;border:1px solid rgba(255,230,170,.8)}
-body[data-era="tabung"] #volume::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#f0c877,#9a6a24);border-color:rgba(255,230,170,.7)}
-body[data-era="tabung"] #volume::-moz-range-thumb{background:#c9973f}
+body[data-era="y1930"] .overlay-bar{background:linear-gradient(160deg,rgba(52,30,13,.82),rgba(28,16,7,.72));border-color:rgba(201,141,75,.55);border-radius:14px}
+body[data-era="y1930"] .caption{background:linear-gradient(160deg,rgba(52,30,13,.78),rgba(28,16,7,.55));border-color:rgba(201,141,75,.5);border-radius:14px}
+body[data-era="y1930"] .caption h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:.4px}
+body[data-era="y1930"] .tbtn{background:radial-gradient(circle at 35% 30%,#5a3a1c,#2a180a 72%);border-color:rgba(217,168,78,.75);color:#f3dfae;box-shadow:inset 0 1px 2px rgba(255,220,160,.45),0 3px 8px rgba(0,0,0,.5)}
+body[data-era="y1930"] .tbtn.primary{background:radial-gradient(circle at 35% 30%,#f0c877,#b07f2e 75%);color:#2a1806;border:1px solid rgba(255,230,170,.8)}
+body[data-era="y1930"] #volume::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#f0c877,#9a6a24);border-color:rgba(255,230,170,.7)}
+body[data-era="y1930"] #volume::-moz-range-thumb{background:#c9973f}
 
-body[data-era="transistor"] .overlay-bar{background:linear-gradient(160deg,rgba(18,74,68,.80),rgba(10,46,43,.72));border-color:rgba(242,231,207,.55)}
-body[data-era="transistor"] .caption{background:linear-gradient(160deg,rgba(18,74,68,.76),rgba(10,46,43,.55));border-color:rgba(242,231,207,.5)}
-body[data-era="transistor"] .caption h2{font-family:'Trebuchet MS',system-ui,sans-serif}
-body[data-era="transistor"] .tbtn{background:linear-gradient(180deg,#f7eed6,#e2d2ab);border-color:rgba(23,99,90,.65);color:#17635a;box-shadow:0 3px 0 rgba(10,46,43,.85)}
-body[data-era="transistor"] .tbtn.primary{background:linear-gradient(180deg,#ffb454,#f08a1d);color:#fff8ec;border-color:rgba(255,244,220,.8);box-shadow:0 3px 0 rgba(122,63,8,.9)}
-body[data-era="transistor"] .overlay-bar .toggle[aria-pressed="true"]{color:#ffd166}
-body[data-era="transistor"] #volume::-webkit-slider-thumb{background:#f2e7cf;border-color:#17635a}
-body[data-era="transistor"] #volume::-moz-range-thumb{background:#f2e7cf}
+body[data-era="y1960"] .overlay-bar{background:linear-gradient(160deg,rgba(18,74,68,.80),rgba(10,46,43,.72));border-color:rgba(242,231,207,.55)}
+body[data-era="y1960"] .caption{background:linear-gradient(160deg,rgba(18,74,68,.76),rgba(10,46,43,.55));border-color:rgba(242,231,207,.5)}
+body[data-era="y1960"] .caption h2{font-family:'Trebuchet MS',system-ui,sans-serif}
+body[data-era="y1960"] .tbtn{background:linear-gradient(180deg,#f7eed6,#e2d2ab);border-color:rgba(23,99,90,.65);color:#17635a;box-shadow:0 3px 0 rgba(10,46,43,.85)}
+body[data-era="y1960"] .tbtn.primary{background:linear-gradient(180deg,#ffb454,#f08a1d);color:#fff8ec;border-color:rgba(255,244,220,.8);box-shadow:0 3px 0 rgba(122,63,8,.9)}
+body[data-era="y1960"] .overlay-bar .toggle[aria-pressed="true"]{color:#ffd166}
+body[data-era="y1960"] #volume::-webkit-slider-thumb{background:#f2e7cf;border-color:#17635a}
+body[data-era="y1960"] #volume::-moz-range-thumb{background:#f2e7cf}
 
-body[data-era="kaset"] .overlay-bar{background:linear-gradient(180deg,rgba(38,38,50,.86),rgba(14,14,22,.82));border-color:rgba(180,190,210,.5);border-radius:12px}
-body[data-era="kaset"] .caption{background:linear-gradient(180deg,rgba(38,38,50,.82),rgba(14,14,22,.6));border-color:rgba(180,190,210,.45);border-radius:12px}
-body[data-era="kaset"] .caption h2{font-family:'Arial Narrow',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
-body[data-era="kaset"] .caption .freq{font-family:ui-monospace,Menlo,monospace}
-body[data-era="kaset"] .tbtn{border-radius:11px;background:linear-gradient(180deg,#5a5a6e,#26262f 55%,#17171f);border-color:rgba(200,210,230,.55);color:#e8f6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #000}
-body[data-era="kaset"] .tbtn.primary{background:linear-gradient(180deg,#ff7ab8,#e83e8c 60%,#c2186b);color:#fff;border-color:rgba(255,190,225,.8);box-shadow:0 0 16px rgba(255,93,162,.65),0 3px 0 #5e0f36}
-body[data-era="kaset"] .overlay-bar .toggle{color:rgba(190,235,255,.75)}
-body[data-era="kaset"] .overlay-bar .toggle[aria-pressed="true"]{color:#37e0ff}
-body[data-era="kaset"] #volume::-webkit-slider-thumb{background:#ff5da2;border-color:rgba(255,255,255,.75);border-radius:5px}
-body[data-era="kaset"] #volume::-moz-range-thumb{background:#ff5da2;border-radius:5px}
+body[data-era="y1980"] .overlay-bar{background:linear-gradient(180deg,rgba(38,38,50,.86),rgba(14,14,22,.82));border-color:rgba(180,190,210,.5);border-radius:12px}
+body[data-era="y1980"] .caption{background:linear-gradient(180deg,rgba(38,38,50,.82),rgba(14,14,22,.6));border-color:rgba(180,190,210,.45);border-radius:12px}
+body[data-era="y1980"] .caption h2{font-family:'Arial Narrow',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+body[data-era="y1980"] .caption .freq{font-family:ui-monospace,Menlo,monospace}
+body[data-era="y1980"] .tbtn{border-radius:11px;background:linear-gradient(180deg,#5a5a6e,#26262f 55%,#17171f);border-color:rgba(200,210,230,.55);color:#e8f6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #000}
+body[data-era="y1980"] .tbtn.primary{background:linear-gradient(180deg,#ff7ab8,#e83e8c 60%,#c2186b);color:#fff;border-color:rgba(255,190,225,.8);box-shadow:0 0 16px rgba(255,93,162,.65),0 3px 0 #5e0f36}
+body[data-era="y1980"] .overlay-bar .toggle{color:rgba(190,235,255,.75)}
+body[data-era="y1980"] .overlay-bar .toggle[aria-pressed="true"]{color:#37e0ff}
+body[data-era="y1980"] #volume::-webkit-slider-thumb{background:#ff5da2;border-color:rgba(255,255,255,.75);border-radius:5px}
+body[data-era="y1980"] #volume::-moz-range-thumb{background:#ff5da2;border-radius:5px}
 
-body[data-era="digital"] .overlay-bar{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.85);color:#2b2620;backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(60,50,40,.20)}
-body[data-era="digital"] .caption{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.85);color:#2b2620;backdrop-filter:blur(16px)}
-body[data-era="digital"] .caption p{color:rgba(43,38,32,.72)}
-body[data-era="digital"] .caption h2{font-weight:650;letter-spacing:-.3px}
-body[data-era="digital"] .tbtn{background:rgba(255,255,255,.85);border-color:rgba(60,45,30,.10);color:#3a332b;box-shadow:0 4px 14px rgba(60,50,40,.16)}
-body[data-era="digital"] .tbtn.primary{background:linear-gradient(135deg,#ff8a2a,#ff6a00);color:#fff;border:none;box-shadow:0 8px 22px rgba(255,122,26,.45)}
-body[data-era="digital"] .overlay-bar .toggle{color:rgba(43,38,32,.55)}
-body[data-era="digital"] .overlay-bar .toggle:hover{color:#2b2620}
-body[data-era="digital"] .overlay-bar .toggle[aria-pressed="true"]{color:#f26d00}
-body[data-era="digital"] .overlay-bar .vol{color:rgba(43,38,32,.7)}
-body[data-era="digital"] .overlay-bar input[type=range]{background:rgba(60,45,30,.18)}
-body[data-era="digital"] #volume::-webkit-slider-thumb{background:#ff7a1a;border-color:#fff}
-body[data-era="digital"] #volume::-moz-range-thumb{background:#ff7a1a}
+body[data-era="y2000"] .overlay-bar{background:rgba(255,255,255,.74);border-color:rgba(255,255,255,.85);color:#2b2620;backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(60,50,40,.20)}
+body[data-era="y2000"] .caption{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.85);color:#2b2620;backdrop-filter:blur(16px)}
+body[data-era="y2000"] .caption p{color:rgba(43,38,32,.72)}
+body[data-era="y2000"] .caption h2{font-weight:650;letter-spacing:-.3px}
+body[data-era="y2000"] .tbtn{background:rgba(255,255,255,.85);border-color:rgba(60,45,30,.10);color:#3a332b;box-shadow:0 4px 14px rgba(60,50,40,.16)}
+body[data-era="y2000"] .tbtn.primary{background:linear-gradient(135deg,#ff8a2a,#ff6a00);color:#fff;border:none;box-shadow:0 8px 22px rgba(255,122,26,.45)}
+body[data-era="y2000"] .overlay-bar .toggle{color:rgba(43,38,32,.55)}
+body[data-era="y2000"] .overlay-bar .toggle:hover{color:#2b2620}
+body[data-era="y2000"] .overlay-bar .toggle[aria-pressed="true"]{color:#f26d00}
+body[data-era="y2000"] .overlay-bar .vol{color:rgba(43,38,32,.7)}
+body[data-era="y2000"] .overlay-bar input[type=range]{background:rgba(60,45,30,.18)}
+body[data-era="y2000"] #volume::-webkit-slider-thumb{background:#ff7a1a;border-color:#fff}
+body[data-era="y2000"] #volume::-moz-range-thumb{background:#ff7a1a}
 
 /* visualizer mengikuti beat, jenisnya per era */
 .viz{flex:1 1 100%;width:100%;height:34px;display:block;transition:height .45s ease}
-body[data-era="tabung"] .viz{height:68px}
-@media(max-width:640px){.viz{grid-column:1/-1;height:32px}body[data-era="tabung"] .viz{height:64px}}
+body[data-era="y1930"] .viz{height:68px}
+@media(max-width:640px){.viz{grid-column:1/-1;height:32px}body[data-era="y1930"] .viz{height:64px}}
+
+/* material UI dekade baru */
+body[data-era="y1940"]{--accent:#e8b34b;--accent2:#9c5a2e;--glow:rgba(232,179,75,.35);--grain:.45;--vig:.55;background:#1d140d}
+body[data-era="y1950"]{--accent:#ffb454;--accent2:#7fc8a9;--glow:rgba(255,180,84,.35);--grain:.28;--vig:.3;background:#33413a}
+body[data-era="y1970"]{--accent:#ff7847;--accent2:#ffd166;--glow:rgba(255,120,71,.4);--grain:.2;--vig:.45;background:#191219}
+body[data-era="y1990"]{--accent:#5aa9e6;--accent2:#9fd08a;--glow:rgba(90,169,230,.35);--grain:.06;--vig:.25;background:#232a30}
+body[data-era="y1940"] .grade{background:radial-gradient(90% 90% at 50% 42%,rgba(255,190,110,.16),rgba(30,16,4,.5))}
+body[data-era="y1950"] .grade{background:linear-gradient(180deg,rgba(255,244,214,.12),rgba(40,70,58,.18))}
+body[data-era="y1970"] .grade{background:linear-gradient(100deg,rgba(255,120,71,.15),transparent 45%,rgba(255,209,102,.13))}
+body[data-era="y1990"] .grade{background:linear-gradient(180deg,rgba(190,220,255,.08),rgba(20,30,40,.18))}
+body[data-era="y1940"].playing .flicker{animation:flick 3.8s ease-in-out infinite}
+body[data-era="y1940"] .overlay-bar,body[data-era="y1940"] .caption{background:linear-gradient(160deg,rgba(58,36,16,.84),rgba(30,18,8,.74));border-color:rgba(232,179,75,.5);border-radius:14px}
+body[data-era="y1940"] .caption h2{font-family:Georgia,'Times New Roman',serif}
+body[data-era="y1940"] .tbtn{background:radial-gradient(circle at 35% 30%,#6b4423,#33200f 72%);border-color:rgba(232,179,75,.7);color:#f7e3b0;box-shadow:inset 0 1px 2px rgba(255,225,170,.4),0 3px 8px rgba(0,0,0,.5)}
+body[data-era="y1940"] .tbtn.primary{background:radial-gradient(circle at 35% 30%,#f4cf7d,#b07f2e 75%);color:#2a1806;border:1px solid rgba(255,230,170,.8)}
+body[data-era="y1950"] .overlay-bar,body[data-era="y1950"] .caption{background:linear-gradient(160deg,rgba(38,84,70,.80),rgba(22,54,45,.72));border-color:rgba(255,238,200,.5)}
+body[data-era="y1950"] .tbtn{background:linear-gradient(180deg,#fdf6e0,#eee0ba);border-color:rgba(70,130,105,.6);color:#2e6b57;box-shadow:0 3px 0 rgba(22,54,45,.85)}
+body[data-era="y1950"] .tbtn.primary{background:linear-gradient(180deg,#ffb454,#f08a1d);color:#fff8ec;box-shadow:0 3px 0 rgba(122,63,8,.9)}
+body[data-era="y1970"] .overlay-bar,body[data-era="y1970"] .caption{background:linear-gradient(180deg,rgba(44,36,40,.88),rgba(18,14,18,.84));border-color:rgba(255,209,102,.45);border-radius:12px}
+body[data-era="y1970"] .caption h2{font-family:'Arial Narrow',Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+body[data-era="y1970"] .tbtn{border-radius:11px;background:linear-gradient(180deg,#6a6a72,#2c2c30 55%,#1a1a1e);border-color:rgba(220,220,225,.5);color:#fff3e0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #000}
+body[data-era="y1970"] .tbtn.primary{background:linear-gradient(180deg,#ffa25e,#f06423 60%,#c94a12);color:#fff;box-shadow:0 0 16px rgba(255,120,71,.6),0 3px 0 #5e2408}
+body[data-era="y1970"] .overlay-bar .toggle[aria-pressed="true"]{color:#ffd166}
+body[data-era="y1990"] .overlay-bar,body[data-era="y1990"] .caption{background:linear-gradient(180deg,rgba(52,64,74,.86),rgba(28,36,44,.82));border-color:rgba(170,200,225,.5);border-radius:14px}
+body[data-era="y1990"] .caption h2{font-family:ui-monospace,Menlo,monospace;letter-spacing:-.5px}
+body[data-era="y1990"] .tbtn{background:linear-gradient(180deg,#e8edf1,#b9c4cd);border-color:rgba(90,120,145,.55);color:#2c4256;box-shadow:0 3px 0 rgba(20,30,40,.8)}
+body[data-era="y1990"] .tbtn.primary{background:linear-gradient(180deg,#7db9ec,#3d84c6);color:#fff;box-shadow:0 3px 0 rgba(24,58,92,.9)}
+body[data-era="y1990"] .overlay-bar .toggle[aria-pressed="true"]{color:#9fd08a}
+body[data-era="y1940"] .viz{height:46px}
+body[data-era="y2000"] .viz{height:44px}
+@media(max-width:640px){body[data-era="y1940"] .viz{height:44px}body[data-era="y2000"] .viz{height:42px}}
 </style>
 </head>
-<body data-era="tabung">
+<body data-era="y1930">
 <div class="wrap">
   <header>
     <div>
@@ -352,7 +384,7 @@ body[data-era="tabung"] .viz{height:68px}
       <h3 id="plTitle">Playlist</h3>
       <p class="sub" id="plSub"></p>
       <div id="trackList"></div>
-      <p class="sub" style="margin-top:10px">Auto-update: upload file <b>.ogg</b>/<b>.m4a</b> ke folder <b>audio/1938</b>, <b>audio/1968</b>, <b>audio/1987</b>, atau <b>audio/2026</b> di repo <b>kreasiapps/Radio</b> — lagu otomatis masuk playlist era itu untuk semua pendengar (±1 menit). Judul diambil dari nama file, mis. <b>dandy-surprise-0.ogg</b> jadi “Dandy Surprise · varian 1”.</p>
+      <p class="sub" style="margin-top:10px">Auto-update: upload file <b>.ogg</b>/<b>.m4a</b> ke folder <b>audio/1930</b> sampai <b>audio/2000</b> (per dekade; folder lama 1938/1968/1987/2026 tetap terbaca) di repo <b>kreasiapps/Radio</b> — lagu otomatis masuk playlist era itu untuk semua pendengar (±1 menit). Judul diambil dari nama file, mis. <b>dandy-surprise-0.ogg</b> jadi “Dandy Surprise · varian 1”.</p>
     </section>
     <div style="display:grid;gap:16px;align-content:start">
       <section class="card admin-only studio-only">
@@ -394,7 +426,7 @@ body[data-era="tabung"] .viz{height:68px}
         <h3>Generator Lirik Lintas Masa</h3>
         <p class="sub" style="margin-bottom:0">Bikin lagu baru untuk era yang sedang aktif — diksi, genre, instrumen, dan tempo mengikuti zamannya. Hasilnya lirik + style prompt siap tempel ke Suno atau Treblo. Efek radio (kresek/EQ) tidak diminta ke generator, karena sudah ditambahkan pemutar ini.</p>
       </div>
-      <span class="era-badge" id="lgEraBadge">1938 · GELOMBANG EMAS</span>
+      <span class="era-badge" id="lgEraBadge">1930 · BIG BAND SWING, CLASSIC JAZZ &amp; BLUES</span>
     </div>
 
     <div class="lg-grid">
@@ -563,47 +595,91 @@ const T = (title,id)=>({title,artist:"Budijoi",url:AUDIO(id)});
 
 const ERAS = [
 {
-  id:"tabung", year:"1938", name:"Gelombang Emas", full:"Era Tabung · 1938", img:"assets/era-1938.svg",
-  freq:"AM 720 kHz · GELOMBANG MENENGAH",
-  desc:"Radio tabung kabinet kayu di atas meja jati ukir. Suara mono sempit khas AM lama: kresek, dengung tabung, dan goyangan putaran.",
-  plSub:"Lagu-lagu sendu dan perenungan, seolah disiarkan dari studio berdinding kayu.",
-  radio:"Radio tabung kayu", table:"Meja jati ukir",
-  eq:{hp:320,lp:3400,low:-9,mid:5,midF:1100,high:-12,drive:.55,width:0,reverb:.20,hum:.005,
-      noise:.020,noiseType:"crackle",noiseF:2400,wobble:.0018,comp:-18},
-  chips:[["Rentang","320 Hz – 3,4 kHz"],["Mode","Mono"],["Efek","Kresek + dengung 50 Hz + ruang kayu"],["Karakter","Hangat, sempit, nostalgia"]],
+  id:"y1930", year:"1930", name:"Big Band Swing, Classic Jazz & Blues", full:"1930 · Big Band Swing, Classic Jazz & Blues", img:"assets/era-1930.svg",
+  freq:"GRAMOFON MEKANIS & ELEKTRIK",
+  desc:"Gramofon corong kuningan di meja jati ukir. Mono sempit khas piringan shellac: kresek permukaan, goyangan putaran, ruang kayu.",
+  plSub:"Swing dan blues awal — seolah diputar dari piringan shellac di ruang dansa kecil.",
+  radio:"Gramofon corong kuningan", table:"Meja jati ukir",
+  eq:{hp:250,lp:3000,low:-8,mid:5,midF:1000,high:-13,drive:.6,width:0,reverb:.22,hum:0,
+      noise:.028,noiseType:"crackle",noiseF:2200,wobble:.0028,comp:-19},
+  chips:[["Rentang","250 Hz – 3 kHz"],["Mode","Mono"],["Efek","Kresek shellac + wow"],["Karakter","Sempit, hangat, kuno"]],
   tracks:[],
 },
 {
-  id:"transistor", year:"1968", name:"Gelombang Transistor", full:"Era Transistor · 1968", img:"assets/era-1968.svg",
-  freq:"AM 990 kHz · RADIO PORTABEL",
-  desc:"Radio transistor krem-teal di meja formika. Bass mulai terasa, desis AM tipis, vokal menonjol seperti siaran sore.",
-  plSub:"Lagu cinta dan rindu ala siaran sore — diputar untuk yang sedang menunggu kabar.",
+  id:"y1940", year:"1940", name:"Wartime Ballad, Bebop & Jump Blues", full:"1940 · Wartime Ballad, Bebop & Jump Blues", img:"assets/era-1940.svg",
+  freq:"TABLETOP RADIO · AM",
+  desc:"Radio meja kabinet kayu dengan mata kucing hijau. Mono AM yang lebih terbuka, desis gelombang menengah dan dengung tabung halus.",
+  plSub:"Balada masa perang dan bebop awal — kabar jauh yang ditunggu dari siaran malam.",
+  radio:"Radio meja kabinet kayu", table:"Meja kayu gelap",
+  eq:{hp:180,lp:4500,low:-4,mid:4,midF:1000,high:-10,drive:.45,width:0,reverb:.14,hum:.004,
+      noise:.014,noiseType:"crackle",noiseF:2600,wobble:.0016,comp:-17},
+  chips:[["Rentang","180 Hz – 4,5 kHz"],["Mode","Mono"],["Efek","Desis AM + dengung tabung"],["Karakter","Hangat, vokal di depan"]],
+  tracks:[],
+},
+{
+  id:"y1950", year:"1950", name:"Rock n Roll, Doo-Wop & Golden Ballad", full:"1950 · Rock n Roll, Doo-Wop & Golden Ballad", img:"assets/era-1950.svg",
+  freq:"POCKET TRANSISTOR RADIO",
+  desc:"Radio transistor saku pastel di meja formika. Suara kecil tapi lincah, desis transistor tipis, vokal dan gitar menonjol.",
+  plSub:"Rock n roll dan doo-wop — lagu saku untuk sore yang cerah.",
+  radio:"Radio transistor saku", table:"Meja formika",
+  eq:{hp:160,lp:6000,low:1,mid:3.5,midF:900,high:-6,drive:.3,width:.15,reverb:.08,hum:0,
+      noise:.008,noiseType:"hiss",noiseF:3400,wobble:.0009,comp:-16},
+  chips:[["Rentang","160 Hz – 6 kHz"],["Mode","Mono sempit"],["Efek","Desis transistor"],["Karakter","Lincah, vokal menonjol"]],
+  tracks:[],
+},
+{
+  id:"y1960", year:"1960", name:"British Invasion, Soul & Psychedelic Rock", full:"1960 · British Invasion, Soul & Psychedelic Rock", img:"assets/era-1960.svg",
+  freq:"PORTABLE TRANSISTOR RADIO",
+  desc:"Radio transistor portabel krem-teal. Bass mulai terasa, stereo awal melebar, desis AM tinggal tipis.",
+  plSub:"British invasion dan soul — siaran sore yang mengubah selera satu generasi.",
   radio:"Radio transistor portabel", table:"Meja formika",
-  eq:{hp:140,lp:5600,low:3,mid:2.5,midF:900,high:-6,drive:.28,width:.25,reverb:.09,hum:0,
-      noise:.007,noiseType:"hiss",noiseF:3200,wobble:.0008,comp:-16},
-  chips:[["Rentang","140 Hz – 5,6 kHz"],["Mode","Mono lebar"],["Efek","Desis AM tipis"],["Karakter","Hangat, vokal menonjol"]],
+  eq:{hp:100,lp:8000,low:3.5,mid:2,midF:900,high:-4,drive:.24,width:.45,reverb:.07,hum:0,
+      noise:.005,noiseType:"hiss",noiseF:3800,wobble:.0006,comp:-15},
+  chips:[["Rentang","100 Hz – 8 kHz"],["Mode","Mono lebar"],["Efek","Desis AM tipis"],["Karakter","Hangat, mulai stereo"]],
   tracks:[],
 },
 {
-  id:"kaset", year:"1987", name:"Frekuensi Kaset", full:"Era Kaset · 1987", img:"assets/era-1987.svg",
-  freq:"FM 101,7 MHz · STEREO",
-  desc:"Boombox silver di meja kaca, cahaya neon magenta-cyan. EQ bentuk V: bass nendang, treble kinclong, desis pita nyaris hilang.",
-  plSub:"Lagu jenaka dan semangat muda — volume boleh dinaikkan, tetangga sudah paham.",
+  id:"y1970", year:"1970", name:"Disco, Funk & Classic Rock", full:"1970 · Disco, Funk & Classic Rock", img:"assets/era-1970.svg",
+  freq:"BOOMBOX / GHETTO BLASTER",
+  desc:"Boombox besar di meja kaca. Bass ditonjolkan, stereo lebar, desis kaset menemani dentuman disco dan funk.",
+  plSub:"Disco dan funk untuk volume besar — tetangga sudah paham.",
   radio:"Boombox kaset stereo", table:"Meja kaca",
-  eq:{hp:45,lp:14000,low:6,mid:-2.5,midF:1000,high:5,drive:.14,width:.92,reverb:.045,hum:0,
-      noise:.0024,noiseType:"tape",noiseF:6500,wobble:.0004,comp:-13},
-  chips:[["Rentang","45 Hz – 14 kHz"],["Mode","Stereo"],["Efek","Desis pita sangat tipis"],["Karakter","EQ V-shape, bass + treble"]],
+  eq:{hp:55,lp:13000,low:6.5,mid:-1.5,midF:1000,high:3.5,drive:.16,width:.9,reverb:.05,hum:0,
+      noise:.0032,noiseType:"tape",noiseF:6000,wobble:.0005,comp:-13},
+  chips:[["Rentang","55 Hz – 13 kHz"],["Mode","Stereo"],["Efek","Desis kaset"],["Karakter","Bass menonjol, meriah"]],
   tracks:[],
 },
 {
-  id:"digital", year:"2026", name:"Sinyal Digital", full:"Era Digital · 2026", img:"assets/era-2026.svg",
-  freq:"STREAMING · HI-RES 24-BIT",
-  desc:"Radio pintar minimalis di meja kayu muda. Suara penuh stereo, jernih sampai ujung frekuensi, tanpa desis sama sekali.",
-  plSub:"Rilisan paling segar — didengar apa adanya, persis seperti file aslinya.",
-  radio:"Radio pintar minimalis", table:"Meja kayu muda",
-  eq:{hp:20,lp:19500,low:1.2,mid:0,midF:1000,high:1.6,drive:0,width:1,reverb:0,hum:0,
+  id:"y1980", year:"1980", name:"Synth-Pop, City Pop & Power Ballad", full:"1980 · Synth-Pop, City Pop & Power Ballad", img:"assets/era-1980.svg",
+  freq:"MINI COMPO HI-FI",
+  desc:"Mini compo hitam dengan equalizer grafis dan LED merah. Hi-fi jernih, EQ bentuk V, desis pita nyaris hilang.",
+  plSub:"Synth-pop dan city pop — kinclong seperti lampu kota malam hari.",
+  radio:"Mini compo hi-fi", table:"Meja kayu gelap",
+  eq:{hp:40,lp:16000,low:5,mid:-2.5,midF:1000,high:5.5,drive:.1,width:.95,reverb:.04,hum:0,
+      noise:.0018,noiseType:"tape",noiseF:7000,wobble:.0003,comp:-12},
+  chips:[["Rentang","40 Hz – 16 kHz"],["Mode","Stereo"],["Efek","Desis pita sangat tipis"],["Karakter","EQ V-shape hi-fi"]],
+  tracks:[],
+},
+{
+  id:"y1990", year:"1990", name:"Grunge, Contemporary R&B & Eurodance", full:"1990 · Grunge, Contemporary R&B & Eurodance", img:"assets/era-1990.svg",
+  freq:"SONY DISCMAN ESP",
+  desc:"Discman silver-biru dengan anti-skip ESP. Suara CD bersih dan lebar, nyaris tanpa noise, bass mulai dalam.",
+  plSub:"Grunge sampai eurodance — satu Discman, semua suasana.",
+  radio:"Portable CD player", table:"Meja abu muda",
+  eq:{hp:30,lp:18000,low:3.5,mid:-1,midF:1000,high:3,drive:.04,width:1,reverb:.02,hum:0,
+      noise:.0006,noiseType:"hiss",noiseF:9000,wobble:0,comp:-11},
+  chips:[["Rentang","30 Hz – 18 kHz"],["Mode","Stereo penuh"],["Efek","Nyaris tanpa noise"],["Karakter","Bersih khas CD"]],
+  tracks:[],
+},
+{
+  id:"y2000", year:"2000", name:"Pop Funk, Indie Rock & Modern R&B", full:"2000 · Pop Funk, Indie Rock & Modern R&B", img:"assets/era-2000.svg",
+  freq:"APPLE IPOD · CLICK WHEEL",
+  desc:"iPod putih Click Wheel di meja kayu muda. Suara digital penuh dan datar, tanpa desis sama sekali.",
+  plSub:"Pop dan indie awal milenium — seribu lagu di saku.",
+  radio:"iPod Click Wheel", table:"Meja kayu muda",
+  eq:{hp:20,lp:19500,low:1.5,mid:0,midF:1000,high:1.5,drive:0,width:1,reverb:0,hum:0,
       noise:0,noiseType:"none",noiseF:8000,wobble:0,comp:-10},
-  chips:[["Rentang","20 Hz – 19,5 kHz"],["Mode","Stereo penuh"],["Efek","Tanpa noise"],["Karakter","Jernih, datar, modern"]],
+  chips:[["Rentang","20 Hz – 19,5 kHz"],["Mode","Stereo penuh"],["Efek","Tanpa noise"],["Karakter","Jernih, datar, digital"]],
   tracks:[],
 },
 ];
@@ -638,7 +714,7 @@ const URL_MIGRATION={
   "https://cdn.treblo.com/generations3/audio_8ce218e3-966b-4374-a61e-de80218f56e0_0.ogg":"1987-8ce218-0.ogg",
   "https://cdn.treblo.com/generations3/audio_8ce218e3-966b-4374-a61e-de80218f56e0_1.ogg":"1987-8ce218-1.ogg"
 };
-const DEFAULT_TABUNG=[
+const DEFAULT_1930=[
     {"title": "Dandy Surprise", "artist": "Treblo", "url": AUDIO_BASE+"1938-dandy-surprise-0.ogg"},
     {"title": "Dandy Surprise", "artist": "Treblo", "url": AUDIO_BASE+"1938-dandy-surprise-1.ogg"},
     {"title": "Lagu Treblo fe9a34", "artist": "Treblo", "url": AUDIO_BASE+"1938-fe9a34-0.ogg"},
@@ -648,7 +724,7 @@ const DEFAULT_TABUNG=[
    ke browser yang playlist transistornya kosong — atau masih berisi lagu
    tes Dandy Surprise dari ekspor lama — lalu tidak muncul lagi sesudah
    dihapus pengelola (penanda rlm-default-1968-v1). */
-const DEFAULT_TRANSISTOR=[
+const DEFAULT_1960=[
     {"title": "Lagu Treblo ce460d", "artist": "Treblo", "url": AUDIO_BASE+"1968-ce460d-0.ogg"},
     {"title": "Lagu Treblo ce460d", "artist": "Treblo", "url": AUDIO_BASE+"1968-ce460d-1.ogg"},
     {"title": "Lagu Treblo 6c27b6", "artist": "Treblo", "url": AUDIO_BASE+"1968-6c27b6-0.ogg"},
@@ -658,33 +734,40 @@ const DEFAULT_TRANSISTOR=[
    ke browser yang playlist kasetnya kosong — atau masih berisi lagu tes
    Dandy Surprise dari ekspor lama — lalu tidak muncul lagi sesudah
    dihapus pengelola (penanda rlm-default-1987-v1). */
-const DEFAULT_KASET=[
+const DEFAULT_1980=[
     {"title": "Lagu Treblo 980f3a", "artist": "Treblo", "url": AUDIO_BASE+"1987-980f3a-0.ogg"},
     {"title": "Lagu Treblo 980f3a", "artist": "Treblo", "url": AUDIO_BASE+"1987-980f3a-1.ogg"},
     {"title": "Lagu Treblo 8ce218", "artist": "Treblo", "url": AUDIO_BASE+"1987-8ce218-0.ogg"},
     {"title": "Lagu Treblo 8ce218", "artist": "Treblo", "url": AUDIO_BASE+"1987-8ce218-1.ogg"}
   ];
-let playlist={tabung:[],transistor:[],kaset:[],digital:[]};
+let playlist={y1930:[],y1940:[],y1950:[],y1960:[],y1970:[],y1980:[],y1990:[],y2000:[]};
 try{
   const saved=JSON.parse(localStorage.getItem("rlm-playlist")||"null");
-  if(saved) for(const k in playlist) if(Array.isArray(saved[k])) playlist[k]=saved[k];
+  if(saved){
+    for(const k in playlist) if(Array.isArray(saved[k])) playlist[k]=saved[k];
+    /* migrasi kunci era lama (4 era) ke dekade terdekat */
+    const legacy={tabung:"y1930",transistor:"y1960",kaset:"y1980",digital:"y2000"};
+    for(const old in legacy)
+      if(Array.isArray(saved[old])&&saved[old].length&&!playlist[legacy[old]].length)
+        playlist[legacy[old]]=saved[old];
+  }
   let migrated=false;
   for(const k in playlist) playlist[k].forEach(t=>{const f=URL_MIGRATION[t.url]; if(f){t.url=AUDIO_BASE+f; migrated=true;}});
   if(migrated) localStorage.setItem("rlm-playlist",JSON.stringify(playlist));
   if(!localStorage.getItem("rlm-default-1938-v1")){
-    if(!playlist.tabung.length) playlist.tabung=DEFAULT_TABUNG.map(t=>({...t}));
+    if(!playlist.y1930.length) playlist.y1930=DEFAULT_1930.map(t=>({...t}));
     localStorage.setItem("rlm-default-1938-v1","1");
     localStorage.setItem("rlm-playlist",JSON.stringify(playlist));
   }
   if(!localStorage.getItem("rlm-default-1968-v1")){
-    const sisaTes=playlist.transistor.length>0&&playlist.transistor.every(t=>String(t.url||"").includes("audio_97817a41-"));
-    if(!playlist.transistor.length||sisaTes) playlist.transistor=DEFAULT_TRANSISTOR.map(t=>({...t}));
+    const sisaTes=playlist.y1960.length>0&&playlist.y1960.every(t=>String(t.url||"").includes("audio_97817a41-"));
+    if(!playlist.y1960.length||sisaTes) playlist.y1960=DEFAULT_1960.map(t=>({...t}));
     localStorage.setItem("rlm-default-1968-v1","1");
     localStorage.setItem("rlm-playlist",JSON.stringify(playlist));
   }
   if(!localStorage.getItem("rlm-default-1987-v1")){
-    const sisaTesKaset=playlist.kaset.length>0&&playlist.kaset.every(t=>String(t.url||"").includes("audio_97817a41-"));
-    if(!playlist.kaset.length||sisaTesKaset) playlist.kaset=DEFAULT_KASET.map(t=>({...t}));
+    const sisaTesKaset=playlist.y1980.length>0&&playlist.y1980.every(t=>String(t.url||"").includes("audio_97817a41-"));
+    if(!playlist.y1980.length||sisaTesKaset) playlist.y1980=DEFAULT_1980.map(t=>({...t}));
     localStorage.setItem("rlm-default-1987-v1","1");
     localStorage.setItem("rlm-playlist",JSON.stringify(playlist));
   }
@@ -714,18 +797,18 @@ const vol=()=>$("#volume").value/100;
    Lagu folder tidak disimpan ke localStorage: file dihapus dari repo
    = hilang dari playlist; lagu folder yang dihapus di Studio masuk
    daftar sembunyi browser ini saja. */
-const ERA_FOLDER={tabung:"1938",transistor:"1968",kaset:"1987",digital:"2026"};
-let folderTracks={tabung:[],transistor:[],kaset:[],digital:[]};
+const ERA_FOLDER={y1930:"1930",y1940:"1940",y1950:"1950",y1960:"1960",y1970:"1970",y1980:"1980",y1990:"1990",y2000:"2000"};
+let folderTracks={y1930:[],y1940:[],y1950:[],y1960:[],y1970:[],y1980:[],y1990:[],y2000:[]};
 let folderHidden=new Set();
 try{ folderHidden=new Set(JSON.parse(localStorage.getItem("rlm-folder-hidden")||"[]")); }catch(e){}
 function saveFolderHidden(){ try{localStorage.setItem("rlm-folder-hidden",JSON.stringify([...folderHidden]));}catch(e){} }
 function coreKey(url){
   let name=decodeURIComponent(String(url||"").split("/").pop()||"").toLowerCase();
-  name=name.replace(/\.(ogg|m4a|mp3|wav)$/,"").replace(/^(1938|1968|1987|2026)[-_ ]/,"");
+  name=name.replace(/\.(ogg|m4a|mp3|wav)$/,"").replace(/^(1930|1938|1940|1950|1960|1968|1970|1980|1987|1990|2000|2026)[-_ ]/,"");
   return name;
 }
 function titleFromFilename(name){
-  let base=name.replace(/\.(ogg|m4a|mp3|wav)$/i,"").replace(/^(1938|1968|1987|2026)[-_ ]/,"");
+  let base=name.replace(/\.(ogg|m4a|mp3|wav)$/i,"").replace(/^(1930|1938|1940|1950|1960|1968|1970|1980|1987|1990|2000|2026)[-_ ]/,"");
   let variant="";
   const m=base.match(/[-_ ]([01])$/);
   if(m){ variant=" · varian "+(+m[1]+1); base=base.slice(0,m.index); }
@@ -740,9 +823,10 @@ function folderTrack(year,name){
           url:AUDIO_BASE+year+"/"+encodeURIComponent(name),folder:true};
 }
 function applyFolderPaths(paths){
-  const next={tabung:[],transistor:[],kaset:[],digital:[]};
-  const byYear={}; for(const k in ERA_FOLDER) byYear[ERA_FOLDER[k]]=k;
-  paths.filter(p=>/^audio\/(1938|1968|1987|2026)\/[^/]+\.(ogg|m4a|mp3|wav)$/i.test(p))
+  const next={y1930:[],y1940:[],y1950:[],y1960:[],y1970:[],y1980:[],y1990:[],y2000:[]};
+  const byYear={"1938":"y1930","1968":"y1960","1987":"y1980","2026":"y2000"};
+  for(const k in ERA_FOLDER) byYear[ERA_FOLDER[k]]=k;
+  paths.filter(p=>/^audio\/(1930|1938|1940|1950|1960|1968|1970|1980|1987|1990|2000|2026)\/[^/]+\.(ogg|m4a|mp3|wav)$/i.test(p))
     .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))
     .forEach(p=>{ const [,year,name]=p.split("/"); next[byYear[year]].push(folderTrack(year,name)); });
   folderTracks=next;
@@ -801,7 +885,7 @@ async function loadFolderPlaylists(){
 
 /* ---------- UI statis ---------- */
 $("#timeline").innerHTML=ERAS.map((e,i)=>`
-  <button class="era-btn" data-i="${i}" aria-label="Era ${e.full}">
+  <button class="era-btn" data-i="${i}" aria-label="Era ${e.full}" title="${e.full} — ${e.freq}">
     <span class="yr">${e.year}</span>
     <span class="nm">${e.name}</span>
   </button>`).join("");
@@ -821,9 +905,9 @@ function renderEra(){
   document.querySelectorAll(".era-btn").forEach((b,i)=>b.classList.toggle("active",i===eraIdx));
   document.querySelectorAll("img.photo").forEach(im=>im.classList.toggle("show",im.dataset.era===e.id));
   $("#capFreq").textContent=e.freq;
-  $("#capName").textContent=e.name+" · "+e.year;
+  $("#capName").textContent=e.year+" · "+e.name;
   $("#capDesc").textContent=e.desc;
-  $("#plTitle").textContent="Playlist "+e.name+" ("+e.year+")";
+  $("#plTitle").textContent="Playlist "+e.year+" · "+e.name;
   $("#plSub").textContent=e.plSub;
   if(typeof updateLyricEra==="function")updateLyricEra();
   renderTracks(); renderNow();
@@ -983,7 +1067,7 @@ function tuningStatic(){
     noiseNodes.gain.gain.exponentialRampToValueAtTime(Math.max(noiseOn&&playing?era().eq.noise*vol():.0001,.0001),t+.7);
   }
   /* siulan heterodyne khas memutar kenop AM */
-  if(era().id==="tabung"||era().id==="transistor"){
+  if(["y1930","y1940","y1950","y1960"].includes(era().id)){
     const o=actx.createOscillator(),g=actx.createGain();
     o.type="sine"; o.frequency.setValueAtTime(1900,t);
     o.frequency.exponentialRampToValueAtTime(650,t+.55);
@@ -1187,7 +1271,7 @@ document.addEventListener("keydown",e=>{
   if(e.code==="Space"&&!document.body.classList.contains("studio")){e.preventDefault();togglePlay();}
   if(e.key==="ArrowRight")step(1);
   if(e.key==="ArrowLeft")step(-1);
-  if(e.key>="1"&&e.key<="4")setEra(+e.key-1);
+  if(e.key>="1"&&e.key<="8")setEra(+e.key-1);
 });
 
 /* ---------- tambah lagu Suno/Treblo (admin) ---------- */
@@ -1342,10 +1426,10 @@ const WRITING_STYLE_BLOCK = [
 ].join("\n");
 
 const LYRIC_PROFILES = {
-  tabung: {
-    production: "mono-compatible arrangement, centered vocal, period 1938 recording character, clean master without added crackle or hiss",
+  y1930: {
+    production: "mono-compatible arrangement, centered vocal, period 1930s recording character, clean master without added crackle or hiss",
     diction: "Bahasa Indonesia puitis zaman dulu yang tetap mudah dinyanyikan: sapaan halus, kata seperti 'kiranya', 'bilamana', 'nun jauh', tanpa ejaan lama yang menyulitkan pelafalan (jangan pakai tj/dj/oe).",
-    world: "Dunia 1938: surat, kereta, pelabuhan, kapal, stasiun, pasar, radio tabung, lampu minyak, telegram. Anakronisme dilarang: tidak ada ponsel, internet, kaset, televisi, motor modern.",
+    world: "Dunia 1930-an: gramofon, surat, kereta, pelabuhan, kapal, stasiun, pasar, lampu minyak, telegram. Anakronisme dilarang: tidak ada ponsel, internet, kaset, televisi, motor modern.",
     genres: [
       {name:"Keroncong orkestra", bpm:76, style:"Indonesian keroncong orchestra, interlocking ukulele cak-cuk rhythm, pizzicato cello, flute and violin lines, gentle piano, upright bass"},
       {name:"Langgam Melayu", bpm:72, style:"Malay langgam ballad, accordion and violin lead, soft rhythm guitar, hand percussion, swaying gentle groove"},
@@ -1373,10 +1457,10 @@ const LYRIC_PROFILES = {
       "Hanya janji baru: minggu depan kucoba lagi"
     ]
   },
-  transistor: {
-    production: "warm 1968 pop production, centered vocal, gentle tape saturation, clean master without added hiss",
+  y1960: {
+    production: "warm 1960s pop production, centered vocal, gentle tape saturation, clean master without added hiss",
     diction: "Bahasa Indonesia sederhana dan langsung ala lagu pop 1960-an: kalimat pendek, sapaan akrab, sedikit kata lama seperlunya, tanpa bahasa gaul masa kini.",
-    world: "Dunia 1968: radio transistor, surat, sepeda, bioskop, bus kota, beranda, warung kopi, piringan hitam. Anakronisme dilarang: tidak ada ponsel, internet, kaset walkman, streaming.",
+    world: "Dunia 1960-an: radio transistor portabel, surat, sepeda, bioskop, bus kota, beranda, warung kopi, piringan hitam. Anakronisme dilarang: tidak ada ponsel, internet, kaset walkman, streaming.",
     genres: [
       {name:"Pop orkestra 60-an", bpm:96, style:"1960s Indonesian orchestral pop, tremolo electric guitar, Farfisa organ, melodic bass, tambourine, string section, soft backing harmonies"},
       {name:"Bossa nova", bpm:88, style:"bossa nova, nylon-string guitar, brushed drum kit, flute, upright bass, soft shaker"},
@@ -1404,10 +1488,10 @@ const LYRIC_PROFILES = {
       "Semoga kali ini sampai sebelum kau pergi lagi"
     ]
   },
-  kaset: {
-    production: "wide 1987 stereo mix, polished cassette-era production, clean master without added tape hiss",
+  y1980: {
+    production: "wide 1980s stereo mix, polished hi-fi cassette-era production, clean master without added tape hiss",
     diction: "Bahasa Indonesia pop 1980-an: lugas, sedikit gaya anak muda zamannya, gambaran kota dan perjalanan, tanpa istilah internet atau bahasa gaul masa kini.",
-    world: "Dunia 1987: kaset, walkman, boombox, telepon umum, bus malam, garasi band, majalah, bioskop. Anakronisme dilarang: tidak ada ponsel, internet, streaming, media sosial.",
+    world: "Dunia 1980-an: mini compo, kaset, walkman, telepon umum, bus malam, garasi band, majalah, bioskop. Anakronisme dilarang: tidak ada ponsel, internet, streaming, media sosial.",
     genres: [
       {name:"City pop", bpm:104, style:"1980s city pop, DX7 electric piano, chorus guitar, slap bass, gated-reverb drums, saxophone fills"},
       {name:"Synth-pop", bpm:116, style:"1980s synth-pop, analog synth arpeggio, drum machine, synth bass, layered pads, bright chorus hook"},
@@ -1435,37 +1519,161 @@ const LYRIC_PROFILES = {
       "Kau pamit lewat lagu, bukan lewat kata"
     ]
   },
-  digital: {
-    production: "clean modern hi-res production, intimate close vocal, wide stereo, deep but controlled low end",
-    diction: "Bahasa Indonesia masa kini yang natural dan spesifik: detail keseharian sekarang, dialog singkat, tanpa memaksakan bahasa gaul.",
-    world: "Dunia 2026: ponsel, pesan suara, video call, ojek online, grup chat keluarga, kerja jarak jauh, kota yang berubah cepat.",
+  y2000: {
+    production: "clean early-2000s pop production, intimate close vocal, wide stereo, deep but controlled low end",
+    diction: "Bahasa Indonesia awal 2000-an yang natural dan spesifik: detail keseharian zamannya, dialog singkat, tanpa istilah streaming/media sosial.",
+    world: "Dunia 2000-an: iPod, CD, SMS, warnet, rental VCD, majalah remaja, konser kampus, kota yang mulai macet. Anakronisme dilarang: tidak ada streaming, media sosial, ojek online, video call.",
     genres: [
-      {name:"Pop Indonesia modern", bpm:96, style:"modern Indonesian pop, intimate vocal, warm piano, clean electric guitar, soft electronic drums, sub bass"},
-      {name:"Indie folk elektronik", bpm:92, style:"indie folk electronica, fingerpicked acoustic guitar, soft synth textures, brushed electronic percussion, airy harmonies"},
-      {name:"R&B pop", bpm:88, style:"smooth R&B pop, Rhodes piano, muted guitar, deep sub bass, crisp hi-hats, layered backing vocals"},
-      {name:"Dangdut koplo modern", bpm:124, style:"modern dangdut koplo, kendang groove, bright synth lead, punchy electronic drums, melodic bass, festive chorus"}
+      {name:"Pop funk 2000-an", bpm:96, style:"early 2000s pop funk, clean funk guitar, Rhodes piano, tight live drums, melodic bass, bright chorus"},
+      {name:"Indie rock 2000-an", bpm:92, style:"2000s indie rock, jangly electric guitars, driving drums, melodic bass, earnest vocal harmonies"},
+      {name:"Modern R&B", bpm:88, style:"smooth R&B pop, Rhodes piano, muted guitar, deep sub bass, crisp hi-hats, layered backing vocals"},
+      {name:"Pop Indonesia 2000-an", bpm:124, style:"2000s Indonesian pop, acoustic guitar, piano, string pads, melodic bass, emotional singalong chorus"}
     ],
     themes: [
-      "pesan suara terakhir sebelum seseorang pindah kota untuk kerja",
-      "orang tua belajar video call supaya bisa melihat cucu tiap Minggu",
-      "dua orang bertemu lagi setelah bertahun-tahun hanya saling melihat story",
-      "pengemudi ojek online mengantar makanan ke alamat rumah lamanya sendiri",
-      "grup chat keluarga yang sepi, lalu satu foto lama membuat semua kembali bicara",
+      "SMS terakhir sebelum seseorang pindah kota untuk kerja",
+      "mengisi pulsa terakhir untuk menelepon rumah di luar kota",
+      "dua orang bertemu lagi di konser kampus setelah bertahun-tahun berpisah",
+      "playlist iPod pertama diisi lagu-lagu dari masa sekolah",
+      "foto cetak lama ditemukan di laci, semua orang di dalamnya sudah berubah",
       "menabung pelan-pelan untuk membuka warung kecil di gang rumah"
     ],
     verseA: [
-      "Pesan suaramu kudengar lagi di kereta pulang",
+      "SMS terakhirmu kubaca lagi di kereta pulang",
       "Kau bilang kota baru itu dingin, tapi kerjanya baik",
       "Kubalas dengan foto warung langganan kita",
       "Kau tertawa, lalu diam cukup lama"
     ],
     verseB: [
-      "Minggu ini kau video call dari dapur kosmu",
-      "Kau masak menu yang dulu selalu gagal",
+      "Minggu ini kau menelepon dari wartel dekat kosmu",
+      "Kau cerita masakan warteg yang itu-itu saja",
       "Kita bicara soal pulang, soal harga tiket",
       "Kali ini tanggalnya benar-benar kau lingkari"
     ]
-  }
+  },
+  y1940: {
+    production: "mono-compatible 1940s radio production, centered vocal, warm tube character, clean master without added crackle",
+    diction: "Bahasa Indonesia puitis 1940-an yang mudah dinyanyikan: sapaan halus, kalimat jelas, tanpa ejaan lama yang menyulitkan pelafalan.",
+    world: "Dunia 1940-an: radio meja, surat kabar, kereta, pelabuhan, dapur umum, lampu minyak, kabar dari jauh. Anakronisme dilarang: tidak ada televisi rumah, ponsel, internet, kaset.",
+    genres: [
+      {name:"Balada radio 40-an", bpm:72, style:"1940s radio ballad, piano, muted trumpet, clarinet, brushed drums, upright bass, warm strings"},
+      {name:"Jump blues", bpm:132, style:"1940s jump blues, honking tenor sax, boogie piano, walking bass, shuffle drums, electric guitar fills"},
+      {name:"Bebop ringan", bpm:168, style:"light bebop combo, alto saxophone, trumpet, piano comping, walking upright bass, ride cymbal"},
+      {name:"Keroncong 40-an", bpm:78, style:"1940s Indonesian keroncong, cak-cuk ukulele rhythm, violin, flute, pizzicato cello, gentle piano"}
+    ],
+    themes: [
+      "menunggu kabar dari keluarga di kota jauh lewat siaran radio malam",
+      "dua orang berjanji bertemu lagi di stasiun setelah urusan selesai",
+      "penyiar membacakan pesan singkat dari pendengar untuk orang di rumah",
+      "menabung uang receh di kaleng biskuit untuk ongkos pulang",
+      "surat terakhir dibaca berulang sampai hafal di luar kepala",
+      "lampu dapur tetap menyala untuk siapa pun yang pulang terlambat"
+    ],
+    verseA: [
+      "Radio meja berbunyi pelan di ruang tengah",
+      "Ibu mendekatkan telinga, mencari kabar dari jauh",
+      "Nama kota disebut, lalu lagu dimainkan",
+      "Kami diam saja, seolah lagu itu surat untuk kami"
+    ],
+    verseB: [
+      "Kaleng biskuit di lemari makin berat isinya",
+      "Receh demi receh untuk ongkos pulang nanti",
+      "Kau tulis di surat: jangan menunggu dengan sedih",
+      "Maka malam ini kami menyanyi, bukan menangis"
+    ]
+  },
+  y1950: {
+    production: "bright 1950s pop production, centered vocal, spring reverb, clean master without added hiss",
+    diction: "Bahasa Indonesia cerah ala lagu pop 1950-an: kalimat pendek, sapaan akrab, ringan dan mudah dihafal.",
+    world: "Dunia 1950-an: radio saku transistor, bioskop, sepeda, pasar malam, foto hitam putih, surat, bus kota. Anakronisme dilarang: tidak ada ponsel, internet, kaset, televisi warna.",
+    genres: [
+      {name:"Rock n roll 50-an", bpm:168, style:"1950s rock and roll, twangy electric guitar, slapback echo vocal, boogie piano, upright bass slap, handclaps"},
+      {name:"Doo-wop", bpm:84, style:"1950s doo-wop, close vocal harmonies, finger snaps, gentle piano triplets, soft saxophone, upright bass"},
+      {name:"Golden ballad", bpm:76, style:"1950s golden ballad, lush strings, piano, soft brushed drums, crooner-style melody"},
+      {name:"Pop Melayu 50-an", bpm:92, style:"1950s Malay pop, accordion, violin, rhythm guitar, hand percussion, swaying groove"}
+    ],
+    themes: [
+      "radio saku dibawa ke pasar malam, lagu favorit diputar bergantian",
+      "menulis nama di belakang foto hitam putih untuk diberikan diam-diam",
+      "naik sepeda berboncengan pulang dari bioskop sambil bersenandung",
+      "gaji pertama dibelikan radio saku untuk ibu di rumah",
+      "janji bertemu di depan toko foto sepulang sekolah",
+      "menari kecil di dapur saat lagu rock n roll diputar radio"
+    ],
+    verseA: [
+      "Radio saku di tanganmu, antenanya miring sedikit",
+      "Lagu rock n roll membuat langkah kita ikut cepat",
+      "Kau tertawa di tengah pasar malam yang ramai",
+      "Aku pura-pura biasa, padahal jantungku ikut berdansa"
+    ],
+    verseB: [
+      "Foto hitam putih itu masih kusimpan di dompet",
+      "Di belakangnya tulisanmu sudah mulai pudar",
+      "Kalau lagu ini diputar lagi suatu sore",
+      "Aku tahu harus mencarimu di mana"
+    ]
+  },
+  y1970: {
+    production: "wide 1970s stereo production, punchy bass, warm analog console character, clean master without added tape hiss",
+    diction: "Bahasa Indonesia pop 1970-an: lugas, hangat, gambaran kota dan perjalanan, tanpa istilah internet.",
+    world: "Dunia 1970-an: boombox, kaset, piringan hitam, telepon umum, bus kota, diskotek, majalah, bioskop. Anakronisme dilarang: tidak ada ponsel, internet, streaming, CD player.",
+    genres: [
+      {name:"Disco 70-an", bpm:118, style:"1970s disco, four-on-the-floor drums, octave bassline, wah guitar, string section, horn stabs, piano"},
+      {name:"Funk", bpm:104, style:"1970s funk, syncopated bass, clavinet, wah guitar, tight drums, horn section"},
+      {name:"Classic rock", bpm:112, style:"1970s classic rock, Hammond organ, electric guitar riffs, melodic bass, live drums, backing harmonies"},
+      {name:"Pop Indonesia 70-an", bpm:96, style:"1970s Indonesian pop, Rhodes piano, flute, melodic bass, soft strings, gentle percussion"}
+    ],
+    themes: [
+      "boombox dibawa ke lapangan, satu kampung ikut bergoyang",
+      "menabung untuk membeli kaset asli pertama, bukan bajakan",
+      "berdansa di pesta perpisahan dengan sepatu pinjaman",
+      "sopir bus malam memutar lagu yang sama setiap perjalanan",
+      "band kampung latihan di garasi sampai tetangga ikut hafal lagunya",
+      "menunggu giliran telepon umum sambil menghafal nomor rumahnya"
+    ],
+    verseA: [
+      "Boombox di bahumu, kasetnya diputar dari awal",
+      "Lampu lapangan menyala, semua orang mulai bergerak",
+      "Kau menarik tanganku ke tengah lingkaran",
+      "Malam itu kampung kita terasa seperti kota besar"
+    ],
+    verseB: [
+      "Kaset itu sekarang sudah kusut di beberapa lagu",
+      "Tapi bagian reff-nya masih kuputar paling keras",
+      "Kalau kau dengar dari jauh suatu malam",
+      "Itu aku, masih menjaga lagu kita tetap bunyi"
+    ]
+  },
+  y1990: {
+    production: "clean 1990s CD-era production, wide stereo, punchy drums, clean master without added noise",
+    diction: "Bahasa Indonesia pop 1990-an: jujur, sedikit pemberontak, detail sekolah/kampus/kota, tanpa istilah media sosial.",
+    world: "Dunia 1990-an: Discman, CD, kaset, telepon koin, rental komik, majalah remaja, konser kampus, warung telepon. Anakronisme dilarang: tidak ada streaming, media sosial, ponsel pintar.",
+    genres: [
+      {name:"Grunge / alt-rock", bpm:108, style:"1990s grunge alternative rock, loud-quiet dynamics, distorted guitars, raw drums, melodic bass"},
+      {name:"Contemporary R&B", bpm:92, style:"1990s contemporary R&B, Rhodes chords, smooth bass, crisp drum machine, layered harmonies"},
+      {name:"Eurodance", bpm:132, style:"1990s eurodance, four-on-the-floor kick, synth riff, piano stabs, energetic female-style hook melody"},
+      {name:"Pop Indonesia 90-an", bpm:100, style:"1990s Indonesian pop rock, clean chorus guitar, keyboard pads, melodic bass, big singalong chorus"}
+    ],
+    themes: [
+      "Discman dipinjam bergantian, baterainya selalu habis di lagu favorit",
+      "menulis lirik di sampul buku tulis saat pelajaran kosong",
+      "konser kampus pertama, pulang jalan kaki karena angkot sudah habis",
+      "menunggu di wartel untuk menelepon rumah di luar kota",
+      "kaset kompilasi dibuat semalaman untuk seseorang",
+      "teman sebangku pindah sekolah, hanya menyisakan coretan di meja"
+    ],
+    verseA: [
+      "Discman di tasmu, earphone-nya kita bagi dua",
+      "Lagu yang sama diputar sampai baterainya lemah",
+      "Kau bilang lagu ini jangan sampai hilang",
+      "Aku mengangguk, padahal CD-nya punyamu"
+    ],
+    verseB: [
+      "Sekarang lagu itu muncul di mana-mana",
+      "Tapi rasanya tidak sama seperti di angkot dulu",
+      "Kalau kau masih menyimpan CD-nya",
+      "Putar sekali lagi, biar aku tahu kau ingat"
+    ]
+  },
 };
 
 const MOOD_EN = {"Rindu":"longing","Romantis":"romantic","Sendu":"melancholic","Bahagia":"joyful","Semangat":"uplifting","Jenaka":"playful","Perenungan / pulang":"reflective, homecoming"};
@@ -1579,7 +1787,7 @@ function lgPrompt(title, theme){
     duet:"duet pria dan wanita — beri label MALE, FEMALE, atau BOTH di dalam setiap tag bagian, mis. [Verse 1 - MALE], [Chorus - BOTH]",
     instrumental:"instrumental tanpa vokal — lyrics berisi struktur aransemen bertag, bukan lirik nyanyian"}[vocal];
   const system = [
-    "Kamu penulis lagu profesional untuk Radio Lintas Masa, radio yang memutar lagu dari empat era: 1938, 1968, 1987, 2026.",
+    "Kamu penulis lagu profesional untuk Radio Lintas Masa, radio yang memutar lagu dari delapan dekade: 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000.",
     "Tulis lagu yang benar-benar terasa berasal dari era yang diminta, bukan lagu modern yang ditempeli label tahun.",
     "Aturan wajib:",
     "- Cerita bergerak: verse 1 membuka situasi konkret, verse 2 memajukan keadaan, bridge mengubah sudut pandang atau taruhan, chorus berpusat pada frasa judul.",
@@ -1841,7 +2049,7 @@ function drawViz(){
   if(live&&bass>vizBassAvg*1.28+.07&&now-vizLastBeat>190){ vizPulse=1; vizLastBeat=now; }
   vizPulse*=.90;
   c.clearRect(0,0,w,h);
-  if(id==="tabung"){
+  if(id==="y1930"){
     /* meter VU analog sungguhan: muka dial krem berlampu hangat,
        skala melengkung berlabel dB, zona merah di kanan, jarum
        meruncing dari poros kuningan yang terlihat di bawah. */
@@ -1886,7 +2094,7 @@ function drawViz(){
     c.fillStyle="rgba(74,48,20,.78)"; c.font="700 10px Georgia,serif"; c.textAlign="left";
     c.fillText("VU",fx+13,fy+faceH-10);
     c.textAlign="right"; c.font="italic 700 8px Georgia,serif";
-    c.fillStyle="rgba(74,48,20,.55)"; c.fillText("1938",fx+faceW-13,fy+faceH-10);
+    c.fillStyle="rgba(74,48,20,.55)"; c.fillText("1930",fx+faceW-13,fy+faceH-10);
     const [tx,ty]=pt(vizNeedle,.94);
     const ux=tx-cx, uy=ty-cy, ul=Math.hypot(ux,uy), nx=ux/ul, ny=uy/ul, px=-ny, py=nx;
     c.fillStyle="#2b1a0c";
@@ -1899,9 +2107,29 @@ function drawViz(){
     pivot.addColorStop(0,"#f4d488"); pivot.addColorStop(1,"#9a6a24");
     c.fillStyle=pivot; c.beginPath(); c.arc(cx,cy,4.6,0,7); c.fill();
     c.strokeStyle="rgba(90,58,18,.8)"; c.lineWidth=1; c.stroke();
-  }else if(id==="transistor"){
+  }else if(id==="y1940"){
+    /* mata kucing (magic eye): sektor gelap menyempit saat sinyal kuat */
+    const target=Math.pow(level,.8);
+    vizNeedle+=(target-vizNeedle)*(target>vizNeedle?.3:.06);
+    const cx=w/2, cy=h/2, r=Math.min(h/2-2,21);
+    const glow=c.createRadialGradient(cx,cy,2,cx,cy,r);
+    glow.addColorStop(0,"rgba(190,255,170,.95)");
+    glow.addColorStop(.55,"rgba(84,220,110,.9)");
+    glow.addColorStop(1,"rgba(18,90,40,.95)");
+    c.shadowColor="rgba(84,220,110,.8)"; c.shadowBlur=8+vizPulse*12;
+    c.fillStyle=glow; c.beginPath(); c.arc(cx,cy,r,0,7); c.fill();
+    c.shadowBlur=0;
+    const half=(72-vizNeedle*58)*Math.PI/180;
+    c.fillStyle="rgba(8,26,14,.92)";
+    c.beginPath(); c.moveTo(cx,cy);
+    c.arc(cx,cy,r,-Math.PI/2-half,-Math.PI/2+half); c.closePath(); c.fill();
+    c.strokeStyle="rgba(232,179,75,.85)"; c.lineWidth=2;
+    c.beginPath(); c.arc(cx,cy,r+1.5,0,7); c.stroke();
+    c.fillStyle="rgba(247,227,176,.75)"; c.font="700 8px Georgia,serif"; c.textAlign="left"; c.textBaseline="middle";
+    c.fillText("TUNING",cx+r+10,cy);
+  }else if(id==="y1950"||id==="y1960"){
     const cols=26,rows=5,cw=w/cols,rh=h/rows;
-    const colors=["#ff7847","#ffd166","#f2e7cf","#2ec4b6","#2ec4b6"];
+    const colors=id==="y1950"?["#ff9e6e","#ffd98a","#fdf6e0","#7fc8a9","#7fc8a9"]:["#ff7847","#ffd166","#f2e7cf","#2ec4b6","#2ec4b6"];
     for(let i=0;i<cols;i++){
       const v=live?vizSpectrum(i,cols):0, lit=Math.round(v*rows);
       for(let j=0;j<rows;j++){
@@ -1913,11 +2141,12 @@ function drawViz(){
       }
     }
     c.globalAlpha=1;
-  }else if(id==="kaset"){
+  }else if(id==="y1970"||id==="y1980"){
     const cols=30,gap=2,bw=(w-gap*(cols-1))/cols;
     const grad=c.createLinearGradient(0,h,0,0);
-    grad.addColorStop(0,"#ff5da2"); grad.addColorStop(.65,"#b45cff"); grad.addColorStop(1,"#37e0ff");
-    c.fillStyle=grad; c.shadowColor="rgba(255,93,162,.65)"; c.shadowBlur=5+vizPulse*9;
+    if(id==="y1970"){ grad.addColorStop(0,"#37d67a"); grad.addColorStop(.62,"#ffd166"); grad.addColorStop(1,"#ff4d4d"); }
+    else{ grad.addColorStop(0,"#ff5da2"); grad.addColorStop(.65,"#b45cff"); grad.addColorStop(1,"#37e0ff"); }
+    c.fillStyle=grad; c.shadowColor=id==="y1970"?"rgba(255,209,102,.6)":"rgba(255,93,162,.65)"; c.shadowBlur=5+vizPulse*9;
     for(let i=0;i<cols;i++){
       const v=live?Math.pow(vizSpectrum(i,cols),.8):0;
       const bh=Math.max(2,v*(h-5));
@@ -1928,6 +2157,21 @@ function drawViz(){
       c.fillStyle=grad;
     }
     c.shadowBlur=0;
+  }else if(id==="y1990"){
+    /* bar LCD Discman: segmen kotak abu-hijau di panel LCD */
+    const panelW=Math.min(w*.82,340), px=(w-panelW)/2;
+    c.fillStyle="rgba(168,184,160,.92)";
+    c.beginPath(); c.roundRect(px,2,panelW,h-4,6); c.fill();
+    c.strokeStyle="rgba(60,75,60,.55)"; c.lineWidth=1; c.stroke();
+    const cols=24,rows=5,cw=(panelW-16)/cols,rh=(h-10)/rows;
+    for(let i=0;i<cols;i++){
+      const v=live?Math.pow(vizSpectrum(i,cols),.85):0, lit=Math.round(v*rows);
+      for(let j=0;j<rows;j++){
+        const on=j>=rows-lit;
+        c.fillStyle=on?"rgba(38,52,40,.92)":"rgba(38,52,40,.16)";
+        c.fillRect(px+8+i*cw+1,5+j*rh+1,cw-2,rh-2);
+      }
+    }
   }else{
     const grad=c.createLinearGradient(0,0,w,0);
     grad.addColorStop(0,"#ffb454"); grad.addColorStop(1,"#ff6a00");
@@ -1940,6 +2184,12 @@ function drawViz(){
     c.strokeStyle=grad; c.lineWidth=2+vizPulse*1.6; c.lineJoin="round"; c.lineCap="round";
     c.shadowColor="rgba(255,122,26,.75)"; c.shadowBlur=6+vizPulse*14;
     c.globalAlpha=live?1:.4; c.stroke(); c.globalAlpha=1; c.shadowBlur=0;
+    const ringR=9+vizPulse*5+level*4;
+    c.strokeStyle="rgba(255,122,26,.9)"; c.lineWidth=2.4;
+    c.shadowColor="rgba(255,122,26,.7)"; c.shadowBlur=6+vizPulse*12;
+    c.beginPath(); c.arc(w/2,h/2,ringR,0,7); c.stroke(); c.shadowBlur=0;
+    c.fillStyle="rgba(255,122,26,.95)";
+    c.beginPath(); c.arc(w/2,h/2,2.6,0,7); c.fill();
   }
 }
 requestAnimationFrame(drawViz);

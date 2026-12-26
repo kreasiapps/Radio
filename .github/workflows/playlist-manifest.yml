@@ -28,7 +28,7 @@ jobs:
           python3 - << 'PY'
           import json, pathlib
           eras = {}
-          for year in ["1938", "1968", "1987", "2026"]:
+          for year in ["1930", "1940", "1950", "1960", "1970", "1980", "1990", "2000", "1938", "1968", "1987", "2026"]:
               folder = pathlib.Path("audio") / year
               files = []
               if folder.is_dir():

@@ -3,7 +3,7 @@
 Siaran radio yang menyeberangi zaman — versi audio
 [TV Lintas Masa](https://kreasiapps.github.io/TVLintasMasa/). Pilih
 dekadenya, dan semuanya berubah mengikuti masa: perangkatnya, mejanya,
-material tombolnya, noise-nya, sampai visualizer-nya. Lagunya tidak
+material tombolnya. Lagunya tidak
 lagi dari playlist manual: tiap dekade dicari dan diacak otomatis dari
 **YouTube**, jadi isinya berubah-ubah kayak siaran radio beneran.
 
@@ -17,22 +17,22 @@ Nama tampilan cukup tahun dan genre; perangkatnya tampil kecil di
 caption foto. Musik saja per dekade — tanpa selingan film, berita,
 atau iklan era.
 
-| Dekade | Genre | Perangkat | Noise era | Visualizer |
-| --- | --- | --- | --- | --- |
-| **1930** | Big Band Swing, Classic Jazz & Blues | Gramofon Mekanis & Elektrik | Kresek piringan shellac | Dial VU analog krem/kuningan |
-| **1940** | Wartime Ballad, Bebop & Jump Blues | Tabletop Radio | Desis AM + dengung tabung 50 Hz | Mata kucing hijau (magic eye) |
-| **1950** | Rock n Roll, Doo-Wop & Golden Ballad | Pocket Transistor Radio | Desis transistor | Lampu titik pastel |
-| **1960** | British Invasion, Soul & Psychedelic Rock | Portable Transistor Radio | Desis AM tipis | Lampu titik krem-teal |
-| **1970** | Disco, Funk & Classic Rock | Boombox / Ghetto Blaster | Desis kaset | Bar LED hijau-kuning-merah |
-| **1980** | Synth-Pop, City Pop & Power Ballad | Mini Compo Hi-Fi | Desis pita sangat tipis | Bar neon dengan peak cap |
-| **1990** | Grunge, Contemporary R&B & Eurodance | Sony Discman ESP | Nyaris tanpa noise | Bar LCD segment |
-| **2000** | Pop Funk, Indie Rock & Modern R&B | Apple iPod Click Wheel | Tanpa noise | Gelombang oranye + ring Click Wheel |
+| Dekade | Genre | Perangkat |
+| --- | --- | --- |
+| **1930** | Big Band Swing, Classic Jazz & Blues | Gramofon Mekanis & Elektrik |
+| **1940** | Wartime Ballad, Bebop & Jump Blues | Tabletop Radio |
+| **1950** | Rock n Roll, Doo-Wop & Golden Ballad | Pocket Transistor Radio |
+| **1960** | British Invasion, Soul & Psychedelic Rock | Portable Transistor Radio |
+| **1970** | Disco, Funk & Classic Rock | Boombox / Ghetto Blaster |
+| **1980** | Synth-Pop, City Pop & Power Ballad | Mini Compo Hi-Fi |
+| **1990** | Grunge, Contemporary R&B & Eurodance | Sony Discman ESP |
+| **2000** | Pop Funk, Indie Rock & Modern R&B | Apple iPod Click Wheel |
 
-Play bar-nya ramping: **Prev / Play / Pause / Next**, toggle **Noise**,
-dan slider **volume**. Di bawah foto ada layar kecil pemutar YouTube
+Play bar-nya ramping: **Prev / Play / Pause / Next** dan slider **volume**
+— tanpa EQ, noise, dan visualizer. Di bawah foto ada layar kecil pemutar YouTube
 beserta judul lagu yang sedang diputar. Pintasan keyboard: `Spasi`
 putar/jeda, `←`/`→` lagu sebelum/berikutnya, `1`–`8` ganti dekade.
-Dekade, volume, dan pilihan noise tersimpan di browser.
+Dekade dan volume tersimpan di browser.
 
 ## Sumber lagu: YouTube
 
@@ -50,11 +50,6 @@ bisa dihilangkan dari halaman ini; tombol Lewati iklan bawaan YouTube
 tetap bisa diklik di layar kecil itu. Membuka file HTML langsung dari
 disk (`file://`) membuat YouTube menolak embed (Error 153) — buka
 lewat alamat web atau server lokal.
-
-Audio YouTube tidak bisa diproses EQ Web Audio, jadi rasa zaman datang
-dari **noise era yang ditumpuk lokal** di atas lagunya (kresek, desis,
-dengung hasil generate browser, bisa dimatikan lewat toggle Noise)
-dan visualizer per dekade yang bergerak mengikuti irama.
 
 ## Versi sebelumnya
 
@@ -83,8 +78,7 @@ disinkronkan.
 ## Struktur
 
 ```
-index.html          seluruh aplikasi (UI dekade, pencarian YouTube,
-                    noise era, visualizer)
+index.html          seluruh aplikasi (UI dekade, pencarian YouTube)
 assets/era-1930.svg gramofon 1930
 assets/era-1940.svg tabletop radio 1940
 assets/era-1950.svg pocket transistor 1950

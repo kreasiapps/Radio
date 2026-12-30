@@ -20,7 +20,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radio Lintas Masa — Delapan Dekade, 1930–2000</title>
-<meta name="description" content="Pilih dekade 1930 sampai 2000: gramofon, radio tabung, transistor, boombox, mini compo, Discman, sampai iPod. Lagu tiap dekade dicari dan diacak otomatis dari YouTube, noise dan visualizer berubah mengikuti masa.">
+<meta name="description" content="Pilih dekade 1930 sampai 2000: gramofon, radio tabung, transistor, boombox, mini compo, Discman, sampai iPod. Lagu tiap dekade dicari dan diacak otomatis dari YouTube, perangkat dan material tombolnya berubah mengikuti masa.">
 <style>
 :root{
   --ink:#f5ead9; --muted:#c9bda6; --panel:rgba(22,16,12,.78); --line:rgba(255,235,200,.16);
@@ -225,10 +225,6 @@ body[data-era="y2000"] .overlay-bar input[type=range]{background:rgba(60,45,30,.
 body[data-era="y2000"] #volume::-webkit-slider-thumb{background:#ff7a1a;border-color:#fff}
 body[data-era="y2000"] #volume::-moz-range-thumb{background:#ff7a1a}
 
-/* visualizer mengikuti beat, jenisnya per era */
-.viz{flex:1 1 100%;width:100%;height:34px;display:block;transition:height .45s ease}
-body[data-era="y1930"] .viz{height:68px}
-@media(max-width:640px){.viz{grid-column:1/-1;height:32px}body[data-era="y1930"] .viz{height:64px}}
 
 /* material UI dekade baru */
 body[data-era="y1940"]{--accent:#e8b34b;--accent2:#9c5a2e;--glow:rgba(232,179,75,.35);--grain:.45;--vig:.55;background:#1d140d}
@@ -257,10 +253,6 @@ body[data-era="y1990"] .caption h2{font-family:ui-monospace,Menlo,monospace;lett
 body[data-era="y1990"] .tbtn{background:linear-gradient(180deg,#e8edf1,#b9c4cd);border-color:rgba(90,120,145,.55);color:#2c4256;box-shadow:0 3px 0 rgba(20,30,40,.8)}
 body[data-era="y1990"] .tbtn.primary{background:linear-gradient(180deg,#7db9ec,#3d84c6);color:#fff;box-shadow:0 3px 0 rgba(24,58,92,.9)}
 body[data-era="y1990"] .overlay-bar .toggle[aria-pressed="true"]{color:#9fd08a}
-body[data-era="y1940"] .viz{height:46px}
-body[data-era="y2000"] .viz{height:44px}
-@media(max-width:640px){body[data-era="y1940"] .viz{height:44px}body[data-era="y2000"] .viz{height:42px}}
-
 /* strip pemutar YouTube + lagu sekarang */
 .yt-strip{display:flex;gap:16px;align-items:center;margin-top:16px;background:var(--panel);
   border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;backdrop-filter:blur(10px)}
@@ -301,15 +293,11 @@ body[data-era="y2000"] .viz{height:44px}
     <div class="onair"><span class="dot" id="onairDot2"></span><span id="onairText2">STANDBY</span></div>
     <div class="overlay-bar">
       <div class="controls">
-        <canvas class="viz" id="viz" aria-hidden="true"></canvas>
         <div class="transport">
           <button class="tbtn" id="prevBtn" type="button" title="Lagu sebelumnya" aria-label="Lagu sebelumnya">⏮</button>
           <button class="tbtn primary" id="playBtn" type="button" title="Putar" aria-label="Putar">▶</button>
           <button class="tbtn" id="pauseBtn" type="button" title="Jeda" aria-label="Jeda">❚❚</button>
           <button class="tbtn" id="nextBtn" type="button" title="Lagu berikutnya" aria-label="Lagu berikutnya">⏭</button>
-        </div>
-        <div class="toggles">
-          <button class="toggle" id="noiseBtn" aria-pressed="true" title="Desis / kresek / dengung khas zaman">Noise</button>
         </div>
         <label class="vol" aria-label="Volume">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
@@ -341,43 +329,35 @@ body[data-era="y2000"] .viz{height:44px}
 const ERAS = [
 { id:"y1930", year:"1930", name:"Big Band Swing, Classic Jazz & Blues", img:"assets/era-1930.svg",
   freq:"GRAMOFON MEKANIS & ELEKTRIK",
-  desc:"Gramofon corong kuningan di meja jati ukir. Lagu big band dan blues awal dari YouTube, ditemani kresek piringan shellac.",
-  noise:{level:.030,type:"crackle",f:2200,hum:0}, bpm:92, whistle:true,
+  desc:"Gramofon corong kuningan di meja jati ukir. Lagu big band dan blues awal dari YouTube.",
   queries:["Benny Goodman Duke Ellington 1930s orchestra performance","Benny Goodman Glenn Miller orchestra video","Billie Holiday Ella Fitzgerald 1930s performance","Duke Ellington Count Basie 1930s performance"] },
 { id:"y1940", year:"1940", name:"Wartime Ballad, Bebop & Jump Blues", img:"assets/era-1940.svg",
   freq:"TABLETOP RADIO · AM",
-  desc:"Radio meja kabinet kayu dengan mata kucing hijau. Balada masa perang, bebop, dan jump blues dari YouTube, ditemani desis AM dan dengung tabung.",
-  noise:{level:.016,type:"crackle",f:2600,hum:.004}, bpm:104, whistle:true,
+  desc:"Radio meja kabinet kayu dengan mata kucing hijau. Balada masa perang, bebop, dan jump blues dari YouTube.",
   queries:["1940s bebop jazz performance Charlie Parker Dizzy Gillespie","Frank Sinatra 1940s performance video","Nat King Cole 1940s performance","1940s jump blues Louis Jordan performance"] },
 { id:"y1950", year:"1950", name:"Rock n Roll, Doo-Wop & Golden Ballad", img:"assets/era-1950.svg",
   freq:"POCKET TRANSISTOR RADIO",
-  desc:"Radio transistor saku pastel di meja formika. Rock n roll dan doo-wop dari YouTube, ditemani desis transistor tipis.",
-  noise:{level:.009,type:"hiss",f:3400,hum:0}, bpm:132, whistle:true,
+  desc:"Radio transistor saku pastel di meja formika. Rock n roll dan doo-wop dari YouTube.",
   queries:["1950s rock and roll performance Elvis Presley Chuck Berry","Buddy Holly Little Richard 1950s performance","The Platters doo wop performance video","1950s golden ballad Perry Como Doris Day performance"] },
 { id:"y1960", year:"1960", name:"British Invasion, Soul & Psychedelic Rock", img:"assets/era-1960.svg",
   freq:"PORTABLE TRANSISTOR RADIO",
-  desc:"Radio transistor portabel krem-teal. British invasion, soul, dan psychedelic dari YouTube, desis AM tinggal tipis.",
-  noise:{level:.006,type:"hiss",f:3800,hum:0}, bpm:118, whistle:true,
+  desc:"Radio transistor portabel krem-teal. British invasion, soul, dan psychedelic dari YouTube.",
   queries:["1960s British invasion Beatles Rolling Stones performance","Motown 1960s soul performance Supremes Temptations","Jimi Hendrix The Doors psychedelic live 1960s","1960s pop performance Beach Boys Monkees video"] },
 { id:"y1970", year:"1970", name:"Disco, Funk & Classic Rock", img:"assets/era-1970.svg",
   freq:"BOOMBOX / GHETTO BLASTER",
-  desc:"Boombox besar di meja kaca. Disco, funk, dan classic rock dari YouTube, ditemani desis kaset.",
-  noise:{level:.0036,type:"tape",f:6000,hum:0}, bpm:112, whistle:false,
+  desc:"Boombox besar di meja kaca. Disco, funk, dan classic rock dari YouTube.",
   queries:["Bee Gees ABBA official music video 1970s disco","Donna Summer Boney M disco official video","Led Zeppelin Pink Floyd 1970s live performance","Earth Wind and Fire funk 1970s performance","1970s classic rock official video Queen Eagles"] },
 { id:"y1980", year:"1980", name:"Synth-Pop, City Pop & Power Ballad", img:"assets/era-1980.svg",
   freq:"MINI COMPO HI-FI",
   desc:"Mini compo hitam dengan equalizer grafis dan LED merah. Synth-pop, city pop, dan power ballad dari YouTube.",
-  noise:{level:.002,type:"tape",f:7000,hum:0}, bpm:116, whistle:false,
   queries:["Depeche Mode Duran Duran A-ha 1980s official music video","city pop 1980s official video Tatsuro Yamashita Mariya Takeuchi","Michael Jackson Madonna 1980s official music video","Bon Jovi Journey Heart 1980s power ballad official video"] },
 { id:"y1990", year:"1990", name:"Grunge, Contemporary R&B & Eurodance", img:"assets/era-1990.svg",
   freq:"SONY DISCMAN ESP",
-  desc:"Discman silver-biru dengan anti-skip ESP. Grunge, R&B, dan eurodance dari YouTube, nyaris tanpa noise.",
-  noise:{level:.0007,type:"hiss",f:9000,hum:0}, bpm:108, whistle:false,
+  desc:"Discman silver-biru dengan anti-skip ESP. Grunge, R&B, dan eurodance dari YouTube.",
   queries:["1990s grunge official music video Nirvana Pearl Jam Soundgarden","90s R&B official music video TLC Boyz II Men","eurodance 90s official music video Haddaway Corona","Radiohead Oasis R.E.M. 1990s official music video"] },
 { id:"y2000", year:"2000", name:"Pop Funk, Indie Rock & Modern R&B", img:"assets/era-2000.svg",
   freq:"APPLE IPOD · CLICK WHEEL",
-  desc:"iPod putih Click Wheel di meja kayu muda. Pop, indie, dan R&B awal milenium dari YouTube, tanpa desis sama sekali.",
-  noise:{level:0,type:"none",f:8000,hum:0}, bpm:104, whistle:false,
+  desc:"iPod putih Click Wheel di meja kayu muda. Pop, indie, dan R&B awal milenium dari YouTube.",
   queries:["2000s pop official music video Britney Spears NSYNC","2000s indie rock official music video The Strokes Arctic Monkeys","2000s R&B official music video Beyonce Usher","2000s pop funk official music video Maroon 5 Outkast"] },
 ];
 
@@ -386,9 +366,8 @@ const ERAS = [
    Versi audio TV Lintas Masa: lagu tiap dekade dicari dan diacak
    otomatis dari YouTube (API TV Lintas Masa lebih dulu, Piped/
    Invidious jadi cadangan), diputar lewat pemutar resmi YouTube.
-   Audio YouTube tidak bisa diproses EQ Web Audio, jadi rasa zaman
-   datang dari noise era yang ditumpuk lokal (kresek/desis/dengung)
-   dan visualizer per dekade yang bergerak mengikuti irama. */
+   Tanpa EQ, noise, dan visualizer atas pilihan Agus: murni lagu
+   YouTube per dekade dengan tampilan perangkat zamannya. */
 const $ = s => document.querySelector(s);
 const ENDPOINTS = [
   { type:"tvlm", base:"https://tvlintasmasa.kreasiapp.workers.dev" },
@@ -401,14 +380,13 @@ const ENDPOINTS = [
 const BAD = /karaoke|\bcover\b|reaction|tutorial|sped up|nightcore|8d audio|megamix|\bmix\b|compilation|full album|full concert|playlist|hours|lyric video/i;
 
 const state = { eraIdx:0, queue:[], idx:-1, player:null, playerReady:false,
-  started:false, playing:false, volume:85, noiseOn:true, seen:new Set(),
+  started:false, playing:false, volume:85, seen:new Set(),
   queryRound:0, loadToken:0, errorStreak:0 };
 try{
   const e = parseInt(localStorage.getItem("rlm_yt_era")||"",10);
   if(e>=0 && e<ERAS.length) state.eraIdx = e;
   const v = parseInt(localStorage.getItem("rlm_yt_volume")||"",10);
   if(v>=0 && v<=100) state.volume = v;
-  if(localStorage.getItem("rlm_yt_noise")==="off") state.noiseOn = false;
 }catch(err){}
 const era = () => ERAS[state.eraIdx];
 
@@ -566,7 +544,7 @@ async function ensurePlayer(firstVideoId){
         if(e.data===YT.PlayerState.PLAYING) state.errorStreak = 0;
         state.playing = (e.data===YT.PlayerState.PLAYING);
         if(state.playing) try{ e.target.setPlaybackQuality("medium"); }catch(err){}
-        setOnAir(); updateNoiseGain();
+        setOnAir();
         if(e.data===YT.PlayerState.ENDED && state.started) nextSong();
       },
       onError:e=>{
@@ -616,7 +594,7 @@ async function startRadio(){
   const token = ++state.loadToken, eraAtStart = state.eraIdx;
   $("#nowTitle").textContent = "Mencari lagu "+era().year+" di YouTube…";
   $("#nowBy").textContent = era().name;
-  setOnAir(); startNoise();
+  setOnAir();
   const queue = await fetchQueue(eraAtStart);
   if(token!==state.loadToken) return;
   if(!queue.length){
@@ -634,7 +612,7 @@ async function selectEra(i){
   if(i===state.eraIdx && state.started) return;
   state.eraIdx = i;
   try{ localStorage.setItem("rlm_yt_era", String(i)); }catch(e){}
-  markEra(); tuningFlash(); updateNoiseGain(); tuningWhistle();
+  markEra(); tuningFlash();
   if(!state.started) return;
   const token = ++state.loadToken, eraAtStart = i;
   $("#nowTitle").textContent = "Mencari lagu "+era().year+" di YouTube…";
@@ -648,293 +626,27 @@ async function selectEra(i){
   playCurrent();
 }
 
-/* ---------- noise era ditumpuk lokal ---------- */
-let actx=null, noiseGain=null, humGain=null, crackleTimer=null;
-function ensureAudio(){
-  if(actx) { if(actx.state==="suspended") actx.resume(); return; }
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if(!AC) return;
-  actx = new AC();
-  const len = actx.sampleRate*2, buf = actx.createBuffer(1,len,actx.sampleRate);
-  const d = buf.getChannelData(0);
-  let last = 0;
-  for(let i=0;i<len;i++){
-    const white = Math.random()*2-1;
-    last = (last + .02*white)/1.02;
-    d[i] = (white*.55 + last*2.2)*.5;
-  }
-  const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
-  const filt = actx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = era().noise.f;
-  noiseGain = actx.createGain(); noiseGain.gain.value = 0;
-  src.connect(filt).connect(noiseGain).connect(actx.destination);
-  src.start();
-  noiseGain._filt = filt;
-  humGain = actx.createGain(); humGain.gain.value = 0; humGain.connect(actx.destination);
-  [50,100].forEach(f=>{
-    const o = actx.createOscillator(); o.type = "sine"; o.frequency.value = f;
-    const g = actx.createGain(); g.gain.value = f===50 ? .7 : .3;
-    o.connect(g).connect(humGain); o.start();
-  });
-}
-function startNoise(){ ensureAudio(); updateNoiseGain(); scheduleCrackle(); }
-function updateNoiseGain(){
-  if(!actx || !noiseGain) return;
-  const t = actx.currentTime, vol = state.volume/100;
-  const on = state.noiseOn && state.playing;
-  noiseGain._filt.frequency.setTargetAtTime(era().noise.f, t, .2);
-  noiseGain.gain.setTargetAtTime(on ? era().noise.level*vol : 0, t, .25);
-  humGain.gain.setTargetAtTime(on ? era().noise.hum*vol : 0, t, .25);
-}
-function scheduleCrackle(){
-  clearTimeout(crackleTimer);
-  crackleTimer = setTimeout(()=>{
-    if(actx && state.noiseOn && state.playing && era().noise.type==="crackle"){
-      const t = actx.currentTime;
-      const o = actx.createOscillator(); o.type = "square";
-      o.frequency.value = 900+Math.random()*2400;
-      const g = actx.createGain();
-      g.gain.setValueAtTime((.012+Math.random()*.03)*(state.volume/100), t);
-      g.gain.exponentialRampToValueAtTime(.0001, t+.012+Math.random()*.02);
-      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.05);
-    }
-    scheduleCrackle();
-  }, 90+Math.random()*520);
-}
-function tuningWhistle(){
-  if(!state.started || !era().whistle) return;
-  ensureAudio(); if(!actx) return;
-  const t = actx.currentTime;
-  const o = actx.createOscillator(); o.type = "sine";
-  o.frequency.setValueAtTime(6200,t);
-  o.frequency.exponentialRampToValueAtTime(3400,t+.55);
-  const g = actx.createGain();
-  g.gain.setValueAtTime(0,t);
-  g.gain.linearRampToValueAtTime(.006*(state.volume/100),t+.08);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.6);
-  o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.65);
-}
-
 /* ---------- kontrol ---------- */
 $("#playBtn").onclick = ()=>{ ensureAudio(); startRadio(); };
 $("#pauseBtn").onclick = ()=>{ if(state.player && state.playerReady) state.player.pauseVideo(); };
 $("#nextBtn").onclick = nextSong;
 $("#prevBtn").onclick = prevSong;
-$("#noiseBtn").onclick = e=>{
-  state.noiseOn = !state.noiseOn;
-  e.currentTarget.setAttribute("aria-pressed", String(state.noiseOn));
-  try{ localStorage.setItem("rlm_yt_noise", state.noiseOn?"on":"off"); }catch(err){}
-  if(state.noiseOn) startNoise(); else updateNoiseGain();
-};
 $("#volume").value = state.volume;
 $("#volume").addEventListener("input", e=>{
   state.volume = parseInt(e.target.value,10)||0;
   try{ localStorage.setItem("rlm_yt_volume", String(state.volume)); }catch(err){}
   if(state.player && state.playerReady) state.player.setVolume(state.volume);
-  updateNoiseGain();
 });
-$("#noiseBtn").setAttribute("aria-pressed", String(state.noiseOn));
 document.addEventListener("keydown", e=>{
   if(e.target.matches("input,textarea,select")) return;
-  if(e.code==="Space"){ e.preventDefault(); ensureAudio();
+  if(e.code==="Space"){ e.preventDefault();
     if(state.playing && state.player) state.player.pauseVideo(); else startRadio(); }
   else if(e.key==="ArrowRight") nextSong();
   else if(e.key==="ArrowLeft") prevSong();
   else if(/^[1-8]$/.test(e.key)) selectEra(parseInt(e.key,10)-1);
 });
 
-/* ---------- visualizer per dekade ----------
-   Audio YouTube tidak bisa dibaca Web Audio, jadi gerakannya
-   simulasi mengikuti irama (tempo khas dekade + variasi halus),
-   jenis meternya tetap per zaman. */
-const vizCanvas = $("#viz"), vizCtx = vizCanvas.getContext("2d");
-const vizFreq = new Uint8Array(128), vizTime = new Uint8Array(256);
-const vizPeaks = new Float32Array(32);
-let vizNeedle = 0, vizPulse = 0, vizLevel = 0, vizSeed = Math.random()*1000;
-function vizResize(){
-  const dpr = Math.min(2, window.devicePixelRatio||1);
-  const w = vizCanvas.clientWidth, h = vizCanvas.clientHeight;
-  if(!w||!h) return false;
-  if(vizCanvas.width!==Math.round(w*dpr)||vizCanvas.height!==Math.round(h*dpr)){
-    vizCanvas.width = Math.round(w*dpr); vizCanvas.height = Math.round(h*dpr);
-  }
-  vizCtx.setTransform(dpr,0,0,dpr,0,0);
-  return [w,h];
-}
-function vizSpectrum(i,n){
-  const bin = Math.min(110, Math.max(1, Math.floor(Math.exp(Math.log(2)+(Math.log(95)-Math.log(2))*i/(n-1)))));
-  return vizFreq[bin]/255;
-}
-function simulateViz(now){
-  if(!state.playing){ vizFreq.fill(0); vizTime.fill(128); vizLevel *= .92; vizPulse *= .9; return 0; }
-  const beat = (now/1000)*(era().bpm/60);
-  const phase = beat%1;
-  const kick = Math.exp(-phase*7);
-  const sway = .55+.45*Math.sin(now/1700+vizSeed)*Math.sin(now/4300+vizSeed*2);
-  vizLevel += ((.35+.55*kick*sway)-vizLevel)*.35;
-  vizPulse = kick>.72 ? 1 : vizPulse*.9;
-  for(let i=0;i<vizFreq.length;i++){
-    const fall = Math.exp(-i/46);
-    const wob = .55+.45*Math.sin(now/260+i*1.7+vizSeed)*Math.sin(now/97+i*.6);
-    vizFreq[i] = Math.max(0, Math.min(255, 255*vizLevel*fall*wob + (i<7?kick*90:0)));
-  }
-  for(let i=0;i<vizTime.length;i++){
-    vizTime[i] = 128 + Math.round(88*vizLevel*Math.sin(i/9+now/90)*Math.sin(i/23-now/140));
-  }
-  return vizLevel;
-}
 
-function drawViz(){
-  requestAnimationFrame(drawViz);
-  if(document.hidden)return;
-  const size=vizResize(); if(!size)return;
-  const [w,h]=size, c=vizCtx, id=era().id;
-  const live=state.playing;
-  const level=simulateViz(performance.now());
-  c.clearRect(0,0,w,h);
-  if(id==="y1930"){
-    /* meter VU analog sungguhan: muka dial krem berlampu hangat,
-       skala melengkung berlabel dB, zona merah di kanan, jarum
-       meruncing dari poros kuningan yang terlihat di bawah. */
-    const target=Math.pow(level,.75);
-    vizNeedle+=(target-vizNeedle)*(target>vizNeedle?.38:.07);
-    const faceW=Math.min(196,w*.62), faceH=h-4, fx=(w-faceW)/2, fy=2;
-    const rr=(x,y,ww,hh,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+ww,y,x+ww,y+hh,r);
-      c.arcTo(x+ww,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+ww,y,r);c.closePath();};
-    const faceGrad=c.createLinearGradient(0,fy,0,fy+faceH);
-    faceGrad.addColorStop(0,"#f8ead0"); faceGrad.addColorStop(.65,"#f0dcb2"); faceGrad.addColorStop(1,"#e2c892");
-    rr(fx,fy,faceW,faceH,9); c.fillStyle=faceGrad; c.fill();
-    const glow=c.createRadialGradient(w/2,fy+8,4,w/2,fy+8,faceW*.62);
-    glow.addColorStop(0,"rgba(255,196,96,"+(.34+vizPulse*.28)+")"); glow.addColorStop(1,"rgba(255,196,96,0)");
-    rr(fx,fy,faceW,faceH,9); c.fillStyle=glow; c.fill();
-    rr(fx+.75,fy+.75,faceW-1.5,faceH-1.5,8.5);
-    c.strokeStyle="rgba(122,79,32,.75)"; c.lineWidth=1.5; c.stroke();
-    rr(fx+4,fy+4,faceW-8,faceH-8,6);
-    c.strokeStyle="rgba(122,79,32,.28)"; c.lineWidth=1; c.stroke();
-    c.fillStyle="rgba(110,70,28,.8)";
-    [[fx+9,fy+9],[fx+faceW-9,fy+9],[fx+9,fy+faceH-9],[fx+faceW-9,fy+faceH-9]]
-      .forEach(([x,y])=>{c.beginPath();c.arc(x,y,1.7,0,7);c.fill();});
-    const cx=w/2, cy=fy+faceH-7, rx=faceW*.365, ry=faceH-17;
-    const pt=(v,scale)=>{const a=(-52+v*104)*Math.PI/180;
-      return [cx+Math.sin(a)*rx*scale, cy-Math.cos(a)*ry*scale];};
-    const arcSeg=(v0,v1,color,lw)=>{c.strokeStyle=color;c.lineWidth=lw;c.beginPath();
-      for(let i=0;i<=24;i++){const [x,y]=pt(v0+(v1-v0)*i/24,1); i?c.lineTo(x,y):c.moveTo(x,y);} c.stroke();};
-    arcSeg(0,.78,"rgba(74,48,20,.72)",1.3);
-    arcSeg(.78,1,"rgba(196,44,32,.92)",2.6);
-    for(let i=0;i<=20;i++){
-      const v=i/20, [ox,oy]=pt(v,1), dx=cx-ox, dy=cy-oy, len=Math.hypot(dx,dy);
-      const major=i%5===0;
-      c.strokeStyle=v>=.78?"rgba(196,44,32,.95)":"rgba(74,48,20,.85)";
-      c.lineWidth=major?1.5:1;
-      c.beginPath(); c.moveTo(ox+dx/len*(major?6:3.5),oy+dy/len*(major?6:3.5)); c.lineTo(ox,oy); c.stroke();
-    }
-    c.font="700 7.5px Georgia,serif"; c.textAlign="center"; c.textBaseline="middle";
-    [[0,"-20"],[.25,"-10"],[.5,"-5"],[.63,"-3"],[.78,"0"],[1,"+3"]].forEach(([v,label])=>{
-      const [x,y]=pt(v,.76);
-      c.fillStyle=v>=.78?"rgba(196,44,32,.95)":"rgba(74,48,20,.88)";
-      c.fillText(label,x,y);
-    });
-    c.fillStyle="rgba(74,48,20,.78)"; c.font="700 10px Georgia,serif"; c.textAlign="left";
-    c.fillText("VU",fx+13,fy+faceH-10);
-    c.textAlign="right"; c.font="italic 700 8px Georgia,serif";
-    c.fillStyle="rgba(74,48,20,.55)"; c.fillText("1930",fx+faceW-13,fy+faceH-10);
-    const [tx,ty]=pt(vizNeedle,.94);
-    const ux=tx-cx, uy=ty-cy, ul=Math.hypot(ux,uy), nx=ux/ul, ny=uy/ul, px=-ny, py=nx;
-    c.fillStyle="#2b1a0c";
-    c.shadowColor="rgba(60,35,10,.45)"; c.shadowBlur=2; c.shadowOffsetY=1;
-    c.beginPath();
-    c.moveTo(cx+px*2.3,cy+py*2.3); c.lineTo(tx,ty); c.lineTo(cx-px*2.3,cy-py*2.3);
-    c.lineTo(cx-nx*7,cy-ny*7); c.closePath(); c.fill();
-    c.shadowBlur=0; c.shadowOffsetY=0;
-    const pivot=c.createRadialGradient(cx-1.5,cy-1.5,.5,cx,cy,5);
-    pivot.addColorStop(0,"#f4d488"); pivot.addColorStop(1,"#9a6a24");
-    c.fillStyle=pivot; c.beginPath(); c.arc(cx,cy,4.6,0,7); c.fill();
-    c.strokeStyle="rgba(90,58,18,.8)"; c.lineWidth=1; c.stroke();
-  }else if(id==="y1940"){
-    /* mata kucing (magic eye): sektor gelap menyempit saat sinyal kuat */
-    const target=Math.pow(level,.8);
-    vizNeedle+=(target-vizNeedle)*(target>vizNeedle?.3:.06);
-    const cx=w/2, cy=h/2, r=Math.min(h/2-2,21);
-    const glow=c.createRadialGradient(cx,cy,2,cx,cy,r);
-    glow.addColorStop(0,"rgba(190,255,170,.95)");
-    glow.addColorStop(.55,"rgba(84,220,110,.9)");
-    glow.addColorStop(1,"rgba(18,90,40,.95)");
-    c.shadowColor="rgba(84,220,110,.8)"; c.shadowBlur=8+vizPulse*12;
-    c.fillStyle=glow; c.beginPath(); c.arc(cx,cy,r,0,7); c.fill();
-    c.shadowBlur=0;
-    const half=(72-vizNeedle*58)*Math.PI/180;
-    c.fillStyle="rgba(8,26,14,.92)";
-    c.beginPath(); c.moveTo(cx,cy);
-    c.arc(cx,cy,r,-Math.PI/2-half,-Math.PI/2+half); c.closePath(); c.fill();
-    c.strokeStyle="rgba(232,179,75,.85)"; c.lineWidth=2;
-    c.beginPath(); c.arc(cx,cy,r+1.5,0,7); c.stroke();
-    c.fillStyle="rgba(247,227,176,.75)"; c.font="700 8px Georgia,serif"; c.textAlign="left"; c.textBaseline="middle";
-    c.fillText("TUNING",cx+r+10,cy);
-  }else if(id==="y1950"||id==="y1960"){
-    const cols=26,rows=5,cw=w/cols,rh=h/rows;
-    const colors=id==="y1950"?["#ff9e6e","#ffd98a","#fdf6e0","#7fc8a9","#7fc8a9"]:["#ff7847","#ffd166","#f2e7cf","#2ec4b6","#2ec4b6"];
-    for(let i=0;i<cols;i++){
-      const v=live?vizSpectrum(i,cols):0, lit=Math.round(v*rows);
-      for(let j=0;j<rows;j++){
-        const on=j>=rows-lit;
-        c.globalAlpha=on?.95:.13;
-        c.fillStyle=colors[j];
-        const rad=Math.min(cw,rh)*.30*(on?1+vizPulse*.18:1);
-        c.beginPath(); c.arc(cw*i+cw/2,rh*j+rh/2,rad,0,7); c.fill();
-      }
-    }
-    c.globalAlpha=1;
-  }else if(id==="y1970"||id==="y1980"){
-    const cols=30,gap=2,bw=(w-gap*(cols-1))/cols;
-    const grad=c.createLinearGradient(0,h,0,0);
-    if(id==="y1970"){ grad.addColorStop(0,"#37d67a"); grad.addColorStop(.62,"#ffd166"); grad.addColorStop(1,"#ff4d4d"); }
-    else{ grad.addColorStop(0,"#ff5da2"); grad.addColorStop(.65,"#b45cff"); grad.addColorStop(1,"#37e0ff"); }
-    c.fillStyle=grad; c.shadowColor=id==="y1970"?"rgba(255,209,102,.6)":"rgba(255,93,162,.65)"; c.shadowBlur=5+vizPulse*9;
-    for(let i=0;i<cols;i++){
-      const v=live?Math.pow(vizSpectrum(i,cols),.8):0;
-      const bh=Math.max(2,v*(h-5));
-      c.fillRect(i*(bw+gap),h-bh,bw,bh);
-      vizPeaks[i]=Math.max(v,vizPeaks[i]-.008);
-      c.fillStyle="rgba(255,255,255,.9)";
-      c.fillRect(i*(bw+gap),h-Math.max(2,vizPeaks[i]*(h-5))-2.4,bw,2);
-      c.fillStyle=grad;
-    }
-    c.shadowBlur=0;
-  }else if(id==="y1990"){
-    /* bar LCD Discman: segmen kotak abu-hijau di panel LCD */
-    const panelW=Math.min(w*.82,340), px=(w-panelW)/2;
-    c.fillStyle="rgba(168,184,160,.92)";
-    c.beginPath(); c.roundRect(px,2,panelW,h-4,6); c.fill();
-    c.strokeStyle="rgba(60,75,60,.55)"; c.lineWidth=1; c.stroke();
-    const cols=24,rows=5,cw=(panelW-16)/cols,rh=(h-10)/rows;
-    for(let i=0;i<cols;i++){
-      const v=live?Math.pow(vizSpectrum(i,cols),.85):0, lit=Math.round(v*rows);
-      for(let j=0;j<rows;j++){
-        const on=j>=rows-lit;
-        c.fillStyle=on?"rgba(38,52,40,.92)":"rgba(38,52,40,.16)";
-        c.fillRect(px+8+i*cw+1,5+j*rh+1,cw-2,rh-2);
-      }
-    }
-  }else{
-    const grad=c.createLinearGradient(0,0,w,0);
-    grad.addColorStop(0,"#ffb454"); grad.addColorStop(1,"#ff6a00");
-    c.beginPath();
-    const step=Math.max(1,Math.floor(vizTime.length/90));
-    for(let i=0,x=0;i<vizTime.length;i+=step,x+=w/90){
-      const y=h/2+((vizTime[i]-128)/128)*(h*.92)*(live?1:0);
-      if(i===0)c.moveTo(0,y); else c.lineTo(x,y);
-    }
-    c.strokeStyle=grad; c.lineWidth=2+vizPulse*1.6; c.lineJoin="round"; c.lineCap="round";
-    c.shadowColor="rgba(255,122,26,.75)"; c.shadowBlur=6+vizPulse*14;
-    c.globalAlpha=live?1:.4; c.stroke(); c.globalAlpha=1; c.shadowBlur=0;
-    const ringR=9+vizPulse*5+level*4;
-    c.strokeStyle="rgba(255,122,26,.9)"; c.lineWidth=2.4;
-    c.shadowColor="rgba(255,122,26,.7)"; c.shadowBlur=6+vizPulse*12;
-    c.beginPath(); c.arc(w/2,h/2,ringR,0,7); c.stroke(); c.shadowBlur=0;
-    c.fillStyle="rgba(255,122,26,.95)";
-    c.beginPath(); c.arc(w/2,h/2,2.6,0,7); c.fill();
-  }
-}
-requestAnimationFrame(drawViz);
 buildTimeline(); markEra(); setOnAir();
 </script>
 </body>

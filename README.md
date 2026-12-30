@@ -28,11 +28,12 @@ atau iklan era.
 | **1990** | Grunge, Contemporary R&B & Eurodance | Sony Discman ESP |
 | **2000** | Pop Funk, Indie Rock & Modern R&B | Apple iPod Click Wheel |
 
-Play bar-nya ramping: **Prev / Play / Pause / Next** dan slider **volume**
-— tanpa EQ, noise, dan visualizer. Di bawah foto ada layar kecil pemutar YouTube
+Play bar-nya ramping: **Prev / Play / Pause / Next** dengan song ticker
+artis - judul di atasnya — tanpa EQ, noise, visualizer, dan slider volume
+(volume tetap 100). Di bawah foto ada layar kecil pemutar YouTube
 beserta judul lagu yang sedang diputar. Pintasan keyboard: `Spasi`
 putar/jeda, `←`/`→` lagu sebelum/berikutnya, `1`–`8` ganti dekade.
-Dekade dan volume tersimpan di browser.
+Dekade terakhir tersimpan di browser.
 
 ## Sumber lagu: YouTube
 
